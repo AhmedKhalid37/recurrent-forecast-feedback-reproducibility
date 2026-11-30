@@ -1,0 +1,63 @@
+{
+  "dataset": "mg",
+  "architecture": "GRU",
+  "seed": 42,
+  "tbptt": 50,
+  "clip": true,
+  "forcing": "always",
+  "learning_rate": 0.0001,
+  "hidden_size": 36,
+  "trainable_parameters": 4249,
+  "best_epoch": 3,
+  "train_origins": 128,
+  "val_origins": 12,
+  "test_origins": 48,
+  "training_seconds": 0.9627442999994855,
+  "mean_epoch_seconds_excluding_first": 0.3168698999998014,
+  "total_wall_seconds": 1.0584475999999086,
+  "gradient_norm_mean": 1.6622897783915203,
+  "gradient_norm_p95": 1.6882689893245697,
+  "clipping_fraction": 1.0,
+  "time_to_train_mse_0_1": null,
+  "optimizer_updates": 6,
+  "diverged": false,
+  "status": "ok",
+  "compute_device": "cuda:0",
+  "gpu_name": "NVIDIA GeForce RTX 5070 Ti",
+  "peak_gpu_memory_mb": 85.12255859375,
+  "val_rmse_rollout": 0.2275648535977066,
+  "val_rmse_rollout_norm": 1.0077253819433554,
+  "val_mae": 0.19649910488449907,
+  "val_signed_error": 0.0008144570958454677,
+  "val_rmse_1": 0.32013924449981557,
+  "val_rmse_20": 0.1628675489796561,
+  "val_rmse_50": 0.26388088342862515,
+  "val_rmse_100": 0.34279980028845697,
+  "identity": {
+    "run_commit": "2f38eb363aeaad616dbf47a9afff0b3677ad76d4",
+    "data": [
+      "f909027843f4c6e996aa563e7bf6ab8114ad7d20bfbf9a82ba7021d68fc0c0da",
+      "0ba4c7c1a531d6ca5f1cce7579791245b620362b60b5187365c36ca0307aea19"
+    ],
+    "config_id": "exp_f43a73eb913a9d4c",
+    "group": "tuning",
+    "spec": {
+      "dataset": "mg",
+      "architecture": "GRU",
+      "seed": 42,
+      "tbptt": 50,
+      "clip": true,
+      "forcing": "always"
+    },
+    "hyper": 0.0001,
+    "tuning": true
+  },
+  "elapsed_wall_s": 1.1881742000000486,
+  "fit_id": "16e0ec3c3c4ddaa8",
+  "completed_uae": "2026-11-29T14:55:18.872618+04:00",
+  "files": {
+    "history.json": "169f8865b500347448a8645e91ec014a34fec95ee73eed1c2fbe2e16c3fc92f1",
+    "validation.npz": "de18e597e809922043699460918f8f6a785275fc78a60fb7a236f63b0ba19e86",
+    "weights.pt": "a8538479d40879c3d7a886791976c4fd5aa3762cf748b67ad4c582b287919630"
+  }
+}

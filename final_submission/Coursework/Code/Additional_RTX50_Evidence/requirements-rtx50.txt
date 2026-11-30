@@ -1,0 +1,10 @@
+chronos-forecasting>=2.2,<3
+huggingface-hub
+numpy<3
+pandas<3
+scipy
+scikit-learn
+statsmodels
+matplotlib
+ipykernel
+jupyterlab

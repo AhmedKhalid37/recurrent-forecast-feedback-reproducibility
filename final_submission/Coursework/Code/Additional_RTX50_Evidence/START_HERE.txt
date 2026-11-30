@@ -1,0 +1,5 @@
+COMPLETED RTX 5070 Ti benchmark (29 November 2026).
+Open BAI301_RTX50_RUN_ALL_EXECUTED.ipynb to inspect the saved output. All result CSVs and provenance are already unpacked beside it. No further GPU run is needed for the coursework.
+For optional independent execution, use Python 3.12, PyTorch 2.8.0+cu128 and requirements-rtx50.txt; run the executed notebook from this directory. It will create a return ZIP as an output, which is not required for this submission. Internet and CUDA required for Chronos-2.
+The point forecast returned under the API name mean is the median; see RUN_NOTES.md. NVAR divergence on electricity is retained.
+Authoritative repository: https://github.com/AhmedKhalid37/recurrent-forecast

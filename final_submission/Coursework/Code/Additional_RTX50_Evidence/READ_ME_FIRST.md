@@ -1,0 +1,1 @@
+Completed RTX 5070 Ti run, no further GPU execution required for this result. The returned API column named mean equals the median in every exported row. The source labels remain for provenance; interpret as median. Run only if independently reproducing the benchmark. Results are descriptive on reused test periods. Original five-seed fits were not retrained by this notebook.

@@ -1,0 +1,59 @@
+{
+  "status": "ok",
+  "dataset": "mg",
+  "architecture": "PatchTST",
+  "seed": 42,
+  "params": {
+    "patch": 16,
+    "width": 32,
+    "lr": 0.003
+  },
+  "best_epoch": 3,
+  "val_rmse_rollout_norm": 0.6572198722457233,
+  "train_origins": 128,
+  "val_origins": 12,
+  "training_seconds": 0.062053699999523815,
+  "total_wall_seconds": 0.0704425000003539,
+  "optimizer_updates": 6,
+  "clipping_fraction": 0.0,
+  "mean_epoch_seconds_excluding_first": 0.024241350000011153,
+  "trainable_parameters": 56518,
+  "compute_device": "cuda:0",
+  "gpu_name": "NVIDIA GeForce RTX 5070 Ti",
+  "peak_gpu_memory_mb": 72.59814453125,
+  "val_rmse_rollout": 0.14841359232282222,
+  "val_mae": 0.12283482949973369,
+  "val_signed_error": 0.009022631604719103,
+  "val_rmse_1": 0.1422008012129497,
+  "val_rmse_20": 0.16627700910228158,
+  "val_rmse_50": 0.11815369066804642,
+  "val_rmse_100": 0.1508068016978906,
+  "identity": {
+    "run_commit": "2f38eb363aeaad616dbf47a9afff0b3677ad76d4",
+    "data": [
+      "f909027843f4c6e996aa563e7bf6ab8114ad7d20bfbf9a82ba7021d68fc0c0da",
+      "0ba4c7c1a531d6ca5f1cce7579791245b620362b60b5187365c36ca0307aea19"
+    ],
+    "config_id": "exp_f43a73eb913a9d4c",
+    "group": "tuning",
+    "spec": {
+      "dataset": "mg",
+      "architecture": "PatchTST",
+      "seed": 42
+    },
+    "hyper": {
+      "patch": 16,
+      "width": 32,
+      "lr": 0.003
+    },
+    "tuning": true
+  },
+  "elapsed_wall_s": 0.08165680000092834,
+  "fit_id": "bf8fc034cb8b33ac",
+  "completed_uae": "2026-11-29T17:42:15.439027+04:00",
+  "files": {
+    "history.json": "8e7836dd77144e5899351bec864ab2199ac1f6318ea382c1d36770f17ffaf468",
+    "validation.npz": "e898178dfb91d25e73fe73ab5b79dc3605caeee259abeb86b90283c34ab4014c",
+    "weights.pt": "3f1cd03e3e807315dade825fd5e3c0f62d17166dd6507314812de079361eb08c"
+  }
+}

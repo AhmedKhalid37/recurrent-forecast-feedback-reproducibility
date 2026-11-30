@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "dataset": "mg",
+  "architecture": "PatchTST",
+  "seed": 42,
+  "params": {
+    "patch": 16,
+    "width": 32,
+    "lr": 0.01
+  },
+  "best_epoch": 30,
+  "val_rmse_rollout_norm": 0.11301188129281849,
+  "train_origins": 512,
+  "val_origins": 48,
+  "training_seconds": 2.9493245000012394,
+  "total_wall_seconds": 3.023451200000636,
+  "optimizer_updates": 240,
+  "clipping_fraction": 0.0,
+  "mean_epoch_seconds_excluding_first": 0.09837023103450362,
+  "trainable_parameters": 56518,
+  "compute_device": "cuda:0",
+  "gpu_name": "NVIDIA GeForce RTX 5070 Ti",
+  "peak_gpu_memory_mb": 72.91845703125,
+  "val_rmse_rollout": 0.02552037755723337,
+  "val_mae": 0.019487657139692232,
+  "val_signed_error": 0.0012361698128351701,
+  "val_rmse_1": 0.014810916681402986,
+  "val_rmse_20": 0.016354603177556885,
+  "val_rmse_50": 0.019809287378236284,
+  "val_rmse_100": 0.03984650860441649,
+  "test_origins": 48,
+  "test_rmse_rollout": 0.02735181675334037,
+  "test_rmse_rollout_norm": 0.12112204300814919,
+  "test_mae": 0.019986163583891787,
+  "test_signed_error": -0.0005458385968508829,
+  "test_rmse_1": 0.012438804710325458,
+  "test_rmse_20": 0.015831395972658376,
+  "test_rmse_50": 0.018322242394996757,
+  "test_rmse_100": 0.04726871795771778,
+  "identity": {
+    "run_commit": "2f38eb363aeaad616dbf47a9afff0b3677ad76d4",
+    "data": [
+      "f909027843f4c6e996aa563e7bf6ab8114ad7d20bfbf9a82ba7021d68fc0c0da",
+      "0ba4c7c1a531d6ca5f1cce7579791245b620362b60b5187365c36ca0307aea19"
+    ],
+    "config_id": "exp_f43a73eb913a9d4c",
+    "group": "followup",
+    "spec": {
+      "dataset": "mg",
+      "architecture": "PatchTST",
+      "seed": 42
+    },
+    "hyper": {
+      "patch": 16,
+      "width": 32,
+      "lr": 0.01
+    },
+    "tuning": false
+  },
+  "elapsed_wall_s": 3.0394088000011834,
+  "fit_id": "d8ffbf4f8d857103",
+  "completed_uae": "2026-11-29T17:52:09.687666+04:00",
+  "files": {
+    "history.json": "edeab797e98e706e8c277257f6c76a5c547836d20285ba50302c5c3171104db6",
+    "test.npz": "438efc9739d2db8b3e32d30dde600b43d9e443329c9422a2c8fe488a7cd67608",
+    "validation.npz": "368e23eb2ab1bad880e0991179570aa8bc01af3392920f0d4eadba1a8b69b297",
+    "weights.pt": "f1f0b957b973fbedfaa27794b949890421fcfb5d4e0ef534bf5b1c4273ae4991"
+  }
+}

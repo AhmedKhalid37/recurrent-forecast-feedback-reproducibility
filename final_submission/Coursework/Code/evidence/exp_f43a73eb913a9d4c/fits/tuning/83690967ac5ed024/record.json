@@ -1,0 +1,65 @@
+{
+  "dataset": "electricity",
+  "architecture": "ESN",
+  "seed": 42,
+  "esn_size": 200,
+  "status": "ok",
+  "diverged": false,
+  "esn_fit_states": 6000,
+  "esn_spectral_radius_target": 0.9,
+  "esn_leak": 0.8,
+  "esn_ridge": 0.001,
+  "trainable_parameters": 202,
+  "esn_initial_radius": 0.8557545959844909,
+  "esn_radius_fallback": false,
+  "esn_input_readout": -1.0704151831718134,
+  "esn_readout_norm": 59.866895111133104,
+  "total_wall_seconds": 5.730658299999959,
+  "training_seconds": 5.645050000000083,
+  "compute_device": "cuda:0",
+  "gpu_name": "NVIDIA GeForce RTX 5070 Ti",
+  "peak_gpu_memory_mb": 95.40966796875,
+  "gradient_norm_mean": null,
+  "gradient_norm_p95": null,
+  "optimizer_updates": 1,
+  "train_origins": 6000,
+  "val_origins": 12,
+  "test_origins": 38,
+  "val_rmse_rollout": 61175.40221492409,
+  "val_rmse_rollout_norm": 0.19105616503307274,
+  "val_mae": 42457.16544018172,
+  "val_signed_error": -538.5557454338978,
+  "val_rmse_1": 24791.63096283559,
+  "val_rmse_20": 34388.65270907516,
+  "val_rmse_50": 52062.57680781395,
+  "val_rmse_100": 106034.11062431446,
+  "identity": {
+    "run_commit": "2f38eb363aeaad616dbf47a9afff0b3677ad76d4",
+    "data": [
+      "f909027843f4c6e996aa563e7bf6ab8114ad7d20bfbf9a82ba7021d68fc0c0da",
+      "0ba4c7c1a531d6ca5f1cce7579791245b620362b60b5187365c36ca0307aea19"
+    ],
+    "config_id": "exp_f43a73eb913a9d4c",
+    "group": "tuning",
+    "spec": {
+      "dataset": "electricity",
+      "architecture": "ESN",
+      "seed": 42,
+      "esn_size": 200
+    },
+    "hyper": {
+      "rho": 0.9,
+      "leak": 0.8,
+      "ridge": 0.001
+    },
+    "tuning": true
+  },
+  "elapsed_wall_s": 5.731674399999974,
+  "fit_id": "83690967ac5ed024",
+  "completed_uae": "2026-11-29T14:56:48.046124+04:00",
+  "files": {
+    "history.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "validation.npz": "4fc7c1c804231485bc59b70d597a498fe43331a0e37e678bc08b9c0146469fd4",
+    "weights.pt": "3313c7f7cb2a96ce44329809002382446fd156bc7de01199f48d0e014ab807e4"
+  }
+}

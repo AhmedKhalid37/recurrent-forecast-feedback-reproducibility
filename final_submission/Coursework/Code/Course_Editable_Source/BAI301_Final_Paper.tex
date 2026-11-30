@@ -1,0 +1,705 @@
+\documentclass[conference,a4paper]{IEEEtran}
+\usepackage{fontspec,booktabs,longtable,graphicx,amsmath,xurl,hyperref}
+\setmainfont{Times New Roman}
+\setlength{\tabcolsep}{4pt}
+\hypersetup{hidelinks}
+\begin{document}
+\title{Recurrent training protocols for Mackey--Glass and electricity forecasting}
+\author{\IEEEauthorblockN{Muhammed Nehan Poovan Kulathil and Ahmed Nagi}\IEEEauthorblockA{BAI301 · Deep and Reinforcement Learning · Ajman University}}
+\maketitle
+\begin{center}\footnotesize Code and reproducibility: \url{https://github.com/AhmedKhalid37/recurrent-forecast}\end{center}
+\begin{abstract}
+We compare 100-step forecasts on an hourly electricity-load aggregate and a synthetic Mackey–Glass series. A five-seed factorial varies gradient span, clipping and training feedback for RNN, LSTM and GRU. Five-seed follow-ups add an echo state network (ESN), N-HiTS and PatchTST. On Mackey–Glass the ESN has the lowest test NRMSE (0.019, against 0.124 for the next best, PatchTST). On electricity only PatchTST (0.215) and N-HiTS (0.230) beat the daily seasonal naive forecast (0.246) on test, and no learned follow-up model beats it on validation (0.194). Training feedback matters in both tasks, with different best policies. After excluding the LSTM, the Mackey–Glass architecture-by-feedback interaction is no longer detected (F = 0.04, q = 0.963), while the electricity interaction remains (F = 23.71, q = 6.8e-09). The comparison measures accuracy alongside timing and peak allocation under a matched recurrent budget. The results can inform which training settings deserve further validation on a fresh period. Both test periods had been inspected before this revision, so the results are descriptive.
+
+\end{abstract}
+\begin{IEEEkeywords}Time-series forecasting, recurrent networks, gradient clipping, Mackey--Glass\end{IEEEkeywords}
+\section{Introduction}
+\noindent\textbf{Problem.} Forecast the next 100 values from the last 100. Load predictions can inform procurement and reserve planning. An underestimate can leave insufficient supply or reserve. An overestimate can lead to unnecessary reserve or procurement. Their relative costs depend on operating conditions and were not measured. Mackey–Glass is a synthetic delayed dynamical benchmark \cite{ref1}.
+
+\noindent\textbf{Research questions.} RQ1. How does gradient truncation span affect 100-step error across the recurrent architectures? RQ2. How does gradient clipping affect it? RQ3. How does training feedback affect it, and does the effect differ by architecture? RQ4. Can an echo state network match gated models at lower fitting cost? RQ5. Do one-step rankings persist at leads 20, 50 and 100?
+
+\noindent\textbf{Study contributions.}\begin{itemize}
+\item Compare RNN \cite{ref11}, LSTM \cite{ref12} and GRU \cite{ref13} in a five-seed factorial on two series.
+\item Measure fit cost and compare forecasts with an ESN \cite{ref14} sweep, two direct models and deterministic baselines.
+\item Report lead-specific errors and test how the feedback interaction changes when the LSTM, whose electricity recipe learned weakly, is excluded.
+\end{itemize}
+\section{Related Work}
+\noindent\textbf{Architecture comparisons.} Chung et al. \cite{ref8} compared tanh, GRU and LSTM units on music and speech sequences and found an advantage for the gated units. Greff et al. \cite{ref9} tuned eight LSTM variants by random search across three sequence tasks and found no significant improvement over standard LSTM. Those comparisons leave open how rankings change across training protocols on the same forecasting series.
+
+\noindent\textbf{Training techniques.} Pascanu et al. \cite{ref3} analysed exploding gradients and tested norm clipping. Aicher et al. \cite{ref4} evaluated adaptive truncation on synthetic and language data. Bengio et al. \cite{ref5} gradually substituted generated tokens during training and reported gains in several sequence tasks. Their experiments motivate these factors. The joint accuracy and resource costs under a shared 100-step forecast protocol remain an empirical question.
+
+\noindent\textbf{Reservoir computing.} Iacob and Dambre \cite{ref10} varied distance-dependent reservoir delays and showed that delay tuning concentrates memory around relevant lags. Their experiments used a different reservoir design and evaluation protocol. Here we compare a standard ESN with gated models on the same two series, alongside a crossed design for the gradient-trained models. Among the studies reviewed here, we found none that crosses these three training settings across these architectures while reporting error and resource measures on these two series.
+
+
+\section{Methods}
+\noindent\textbf{Data.} The real series sums the included client series in the Monash Electricity Hourly archive \cite{ref2}. The processed aggregate starts at 2012-01-01 00:00:01 and uses 321 streams. There were 91,817 explicit zero client observations and 0 missing markers, so forward filling changed no entries. We report source units for the aggregate. Train, validation and test are strictly chronological, 70/15/15. Scaling uses the training mean and population standard deviation. Both context and targets stay inside their named split.
+
+\noindent\textbf{Metrics.} Primary normalized root mean squared error (NRMSE) pools squared residuals over complete windows and leads before taking the root and dividing by training standard deviation. Mean absolute error (MAE) and mean signed error (forecast minus actual) are post hoc. NRMSE and MAE penalize direction symmetrically. Signed error shows systematic direction but can cancel. The surviving records do not establish an advance declaration for the added metrics.
+
+\noindent\textbf{Software.} PyTorch \cite{ref20} runs the neural models. NumPy \cite{ref21} handles arrays and SciPy \cite{ref22} provides sparse linear algebra and statistical functions. Tables use pandas \cite{ref24}, inference uses statsmodels \cite{ref23} and plots use Matplotlib \cite{ref25}.
+
+For each origin the tensors are B × 100 × 1 for observations and targets. The three one-layer recurrent models use widths 64, 31 and 36, giving 4,353, 4,248 and 4,249 trainable parameters. Hidden and cell states start at zero for each origin. For each model the scalar readout forecasts the next step. Every full batch produces one Adam \cite{ref16} update (batch 64, default β coefficients and ε, no weight decay), using normalized squared error across all 100 targets. The recurrent cells use PyTorch's default uniform initialization and the readout uses its default fan-in initialization. Every condition has 30 epochs and up to 240 optimizer updates. The minimum free-running validation error over epochs 1, 10, 20 and 30 selects the checkpoint. Early stopping does not change the budget.
+
+Truncated BPTT \cite{ref15} cuts gradient paths at 20 or 50 steps by detaching all recurrent state and the generated feedback value, or retains all 199 steps. Observed feedback supplies the immediately previous target during training; self-fed training uses the prediction instead. Scheduled feedback samples a mask per example/step with the observation probability dropping linearly from 1 to 0. Evaluation never consumes future targets. Norm clipping at 1 limits large updates, while shorter gradient paths reduce memory with potential bias. Checkpoint selection controls late degradation. The ESN uses ridge to stabilize its fitted readout, including the intercept and scalar direct-input coefficient. Batch size, training length and clipping threshold had no independent tuning. Dropout and weight decay were held absent from the recurrent models to keep the factorial comparison fixed. One direct-model grid includes dropout.
+
+\noindent\textbf{Design rationale.} The factorial crosses gradient spans of 20, 50 and the full sequence, clipping off or at norm 1.0, and observed, scheduled or self-fed training feedback. Adam, batch size 64 and 30 epochs were held fixed across the recurrent conditions to keep them from becoming additional varied factors. They were not independently tuned. The results therefore apply to this training setup.
+
+\noindent\textbf{Tuning.} Each recurrent architecture has the same ordered learning-rate grid 0.0001, 0.0003, 0.001, 0.003, 0.01. This gives the architectures an equal learning-rate tuning budget. At seed 42 we use three epochs, at most 128 training windows and 12 validation windows, span 50, clipping and observed feedback. The five ESN triples are tuned by validation on size 200. After tuning, the full recurrent grid and ESN size sweep repeat over fixed seeds. One setting per architecture is selected by the original three seeds' mean validation NRMSE. Neither additional seeds nor test scores select recipes.
+
+\noindent\textbf{Reservoir.} A sparse tanh reservoir is fixed after seeded initialization. Density is 0.01, input weights are uniform within ±0.5 and bias within ±0.1. The fit washes out 100 observations, uses at most 6,000 evenly sampled training states and estimates a one-step ridge readout. Evaluation resets state for each origin and uses the observed context before autoregressive rollout. Spectral scaling used a seeded starting vector for the sparse eigenvalue solver and a recorded fallback.
+
+\noindent\textbf{Direct forecasters.} N-HiTS \cite{ref6} pools the context at several resolutions, predicts residual components and interpolates them. PatchTST \cite{ref7} patches the context, applies a two-layer Transformer encoder and restores scale using only context statistics. Both are compact univariate adaptations trained without pretrained weights. Each has an independent five-candidate tuning grid. Appendix A lists the settings.
+
+\noindent\textbf{Budgets and cost.} Recurrent and direct fits use matched epoch and window limits. The ESN uses a different one-step objective and more sequential training exposure, and its ridge computation is double precision. Epoch timing excludes validation, testing, I/O and epoch 1 for the steady-state estimate. ESN fit timing includes state collection and readout solve but excludes reservoir construction and evaluation. Peak PyTorch allocation excludes other applications and does not measure energy.
+
+\noindent\textbf{Statistics.} Type II tests analyze log(1 + test NRMSE) for architecture × span × clipping × feedback with a seed block. Fixed-hypothesis HC3 \cite{ref19} changes the covariance used in the Wald test. The hypotheses are held fixed and ordinary F values are checked. Benjamini–Hochberg \cite{ref17} controls the 16 terms per task. The post hoc LSTM exclusion repeats the fit with 15 non-seed terms. Contrasts are paired by seed and follow-up p-values use Holm adjustment \cite{ref18} within task. The two additional factorial seeds, lead diagnostics and directional error checks are post hoc.
+
+\noindent\textbf{Analysis change.} The rule for including the two additional seeds was changed after the three-seed results had been reviewed and before any extension performance results were examined. The complete verified five-seed factorial is the primary analysis. Original validation selections and all follow-up fits were retained. Appendix F gives the extension sensitivity analysis.
+
+
+\section{Results}
+\subsection{Validation-selected models and resource cost}
+\begin{table}[!t]
+\caption{Deterministic baselines. Pooled NRMSE by split.}\label{tab:1}
+\centering\small
+\begin{tabular}{llrr}
+\toprule
+Task & Forecast & Validation & Test \\
+\midrule
+Mackey–Glass & Persistence & 1.5202 & 1.5315 \\
+Mackey–Glass & Training mean & 1.0017 & 1.0001 \\
+Electricity & Persistence & 1.1636 & 1.3842 \\
+Electricity & Daily seasonal naive & 0.1942 & 0.2461 \\
+Electricity & Training mean & 0.9067 & 1.0482 \\
+\bottomrule
+\end{tabular}
+\end{table}
+Persistence repeats the last observation. The post hoc daily forecast repeats the last 24 observed hours for all horizons. The training mean supplies a fixed diagnostic. None uses future observations.
+
+\begin{table*}[!t]
+\caption{Originally selected methods. Three seeds. Validation and test model means.}\label{tab:2}
+\centering\small
+\begin{tabular}{lllrrrrrr}
+\toprule
+Task & Model & Span / feedback / clip & Val NRMSE & Val MAE & Val bias & Test NRMSE & Test MAE & Test bias \\
+\midrule
+Mackey–Glass & RNN & full / never / on & 0.548 ± 0.054 & 0.099 & 0.009 & 0.569 ± 0.026 & 0.102 & 0.008 \\
+Mackey–Glass & LSTM & full / never / on & 0.520 ± 0.026 & 0.093 & 0.005 & 0.595 ± 0.052 & 0.106 & 0.003 \\
+Mackey–Glass & GRU & full / scheduled / on & 0.502 ± 0.131 & 0.090 & -0.012 & 0.418 ± 0.111 & 0.075 & -0.026 \\
+Mackey–Glass & ESN & 1000 units & 0.014 ± 0.002 & 0.002 & 0.000 & 0.018 ± 0.003 & 0.003 & -0.000 \\
+Electricity & RNN & full / never / on & 0.481 ± 0.008 & 117.265 & 54.003 & 0.617 ± 0.011 & 146.042 & -22.070 \\
+Electricity & LSTM & full / never / off & 0.899 ± 0.009 & 244.042 & 28.575 & 1.059 ± 0.015 & 293.696 & -47.415 \\
+Electricity & GRU & full / always / off & 0.309 ± 0.032 & 67.816 & 8.487 & 0.359 ± 0.034 & 76.128 & 17.405 \\
+Electricity & ESN & 500 units & 0.773 ± 0.962 & 118.196 & -66.096 & 0.786 ± 0.400 & 85.604 & -21.424 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+NRMSE entries are seed mean ± SD. MAE and bias are seed means, in thousands of electricity source units or raw Mackey–Glass units.
+
+\begin{table}[!t]
+\caption{Fit cost and memory for the Table II selections.}\label{tab:3}
+\centering\small
+\begin{tabular}{llrr}
+\toprule
+Task & Model & Fit seconds & Peak MiB \\
+\midrule
+Mackey–Glass & RNN & 22.09 ± 7.53 & 100.0 ± 0.0 \\
+Mackey–Glass & LSTM & 28.69 ± 9.75 & 95.4 ± 0.0 \\
+Mackey–Glass & GRU & 26.16 ± 9.88 & 97.2 ± 0.0 \\
+Mackey–Glass & ESN & 6.74 ± 3.10 & 204.4 ± 0.0 \\
+Electricity & RNN & 21.12 ± 8.69 & 100.0 ± 0.0 \\
+Electricity & LSTM & 28.74 ± 9.82 & 95.4 ± 0.0 \\
+Electricity & GRU & 28.27 ± 9.56 & 97.2 ± 0.0 \\
+Electricity & ESN & 4.16 ± 1.73 & 134.6 ± 0.0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+Mean ± SD over the same three seeds. Recurrent time is epochs 2–30. ESN time covers the ridge fit and state collection.
+
+\noindent\textbf{Training time.} Mean training time per epoch, excluding epoch 1, was 1.01–1.13 s across the six task-architecture groups. A training MSE of 0.1 was reached by 60 of 90 fits for every architecture on Mackey–Glass and for the GRU on electricity, and by no electricity RNN or LSTM fit. Among fits that reached it, mean cumulative training time was 2.15–4.51 s. Training loss depends on the feedback policy and timings vary, so these figures are descriptive. Appendix H gives the full results.
+
+\noindent\textbf{RQ4 (cost).} On Mackey–Glass the ESN is more accurate than the gated models (five-seed NRMSE 0.019, against 0.458 for GRU and 0.612 for LSTM) and faster to fit (about 7 s against 26–29 s over the three timed seeds). On electricity it also fits faster (about 4 s against 28–29 s) but is unreliable. Five-seed error is 0.574 ± 0.405 against 0.337 ± 0.049 for the GRU. The paired difference, 0.238 [−0.250, 0.725], is inconclusive. In the size sweep, 7 of 15 electricity fits exceed the post hoc NRMSE threshold of 5 (maximum 1.03e+17), while 0 of 15 Mackey–Glass fits do (maximum 0.069). All 15 electricity sweep fits have an absolute direct-input readout coefficient above 1, including those below the threshold, so that coefficient alone does not explain the failures. Fit times vary widely across seeds, and the methods use different objectives and data exposure, so the timings are indicative.
+
+\noindent\textbf{Practical baseline.} The recurrent and reservoir comparison answers a training question. Models intended for operational hourly load should also outperform a daily seasonal baseline across more than one evaluation period and should be checked for directional bias at peaks.
+
+
+\subsection{Factorial effects}
+\begin{table*}[!t]
+\caption{Type II ANOVA on reused test NRMSE. 5 seeds per cell. BH q values within task.}\label{tab:4}
+\centering\small
+\begin{tabular}{llrrrr}
+\toprule
+Task & Term & OLS F & BH q & HC3 F & BH q (HC3) \\
+\midrule
+Mackey–Glass & Architecture & 5.66 & 0.0216 & 5.25 & 0.0317 \\
+Mackey–Glass & Span & 0.38 & 0.783 & 0.34 & 0.813 \\
+Mackey–Glass & Clipping & 4.06 & 0.181 & 3.19 & 0.303 \\
+Mackey–Glass & Feedback & 19.51 & 2.66e-07 & 15.83 & 6.26e-06 \\
+Mackey–Glass & Architecture × feedback & 6.77 & 0.000306 & 4.05 & 0.0279 \\
+Electricity & Architecture & 622.37 & 3e-88 & 876.20 & 5.17e-102 \\
+Electricity & Span & 3.60 & 0.0777 & 3.58 & 0.0783 \\
+Electricity & Clipping & 0.11 & 0.788 & 0.09 & 0.819 \\
+Electricity & Feedback & 52.70 & 1.41e-18 & 42.52 & 1.58e-15 \\
+Electricity & Architecture × feedback & 30.34 & 4.59e-19 & 27.61 & 1.48e-17 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+\begin{table*}[!t]
+\caption{Matched test NRMSE contrasts and mean peak allocated memory.}\label{tab:5}
+\centering\small
+\begin{tabular}{llrrrr}
+\toprule
+Task & Model & 20 / full MiB & 20 − full [95\% CI] & On − off [95\% CI] & Updates clipped \\
+\midrule
+Mackey–Glass & RNN & 82.2 / 100.0 & 0.032 [-0.102, 0.165] & -0.028 [-0.059, 0.003] & 44.9\% \\
+Mackey–Glass & LSTM & 85.8 / 95.4 & 0.004 [-0.180, 0.187] & -0.024 [-0.083, 0.035] & 30.2\% \\
+Mackey–Glass & GRU & 84.5 / 97.2 & -0.011 [-0.173, 0.151] & -0.050 [-0.091, -0.010] & 33.7\% \\
+Electricity & RNN & 80.0 / 100.0 & 0.069 [-0.037, 0.175] & -0.000 [-0.005, 0.005] & 54.3\% \\
+Electricity & LSTM & 83.6 / 95.4 & 0.000 [-0.000, 0.000] & -0.000 [-0.000, 0.000] & 0.1\% \\
+Electricity & GRU & 82.1 / 97.2 & -0.005 [-0.089, 0.080] & -0.016 [-0.087, 0.055] & 35.7\% \\
+\bottomrule
+\end{tabular}
+\end{table*}
+\noindent\textbf{RQ1 (truncation).} We find no clear accuracy effect. All 12 paired 95\% intervals for span 20 or 50 minus full include zero. The span main effect is not significant (HC3 q = 0.813 on Mackey–Glass and 0.078 on electricity). Five seeds and wide intervals do not establish equivalence. Span 20 lowers mean peak allocation from 95–100 MiB to 80–86 MiB. Table V shows the 20-minus-full intervals and peak allocations. We find no clear evidence that the effect of span differs by architecture. The architecture-by-span HC3 q is 0.813 on Mackey–Glass and 0.055 on electricity (ordinary q 0.783 and 0.189). No span below 20 was tested, so these results do not identify a minimum safe length.
+
+\noindent\textbf{RQ2 (clipping).} The clipping main effect is not significant in either task (HC3 q = 0.303 and 0.819). Only the Mackey–Glass GRU interval excludes zero (−0.050 [−0.091, −0.010]). It is one of six unadjusted intervals, so we treat it as suggestive. Among clip-on fits, the mean share of updates clipped was 30–45\% on Mackey–Glass, and 54\%, 36\% and 0.1\% for the electricity RNN, GRU and LSTM, respectively. The same threshold intervened differently across models. We find no evidence that clipping matters more for the vanilla RNN than for the gated models. The architecture-by-clipping HC3 q is 0.835 on Mackey–Glass and 0.937 on electricity. On Mackey–Glass the largest mean error reduction with clipping was for the GRU (-0.050, against -0.028 for the RNN and -0.024 for the LSTM).
+
+\noindent\textbf{Gradient behaviour.} Appendix G pools 129,600 pre-clip norms (10,800 updates per group) from 540 recurrent factorial fits, including 0 flagged as diverged. With clipping enabled, 5,866 electricity RNN and 6 electricity LSTM updates exceeded norm 1, and 1,716 Mackey–Glass RNN updates exceeded norm 10. For RQ2, the post hoc thresholds show how unevenly the optimizer encountered large gradients, and the paired test contrasts provide the evidence on accuracy.
+
+\noindent\textbf{RQ3 (feedback).} On electricity, mean GRU test error rises from 0.375 with observed feedback to 0.570 with scheduled and 0.697 with self-fed training. The RNN is worst when self-fed (0.737, against 0.643 observed and 0.633 scheduled), and the LSTM stays near 1.05. On Mackey–Glass the direction reverses for RNN and GRU. Self-fed is best (0.649, 0.589) and observed is worst (0.823, 0.761). Mackey–Glass had ordinary F 6.77 and HC3 q 0.0279. Without LSTM, ordinary F was 0.04 and ordinary q was 0.963. Electricity had ordinary F 30.34 and HC3 q 1.48e-17. Without LSTM, ordinary F was 23.71 and ordinary q was 6.75e-09. Without the LSTM we detect no Mackey–Glass difference in how RNN and GRU respond to feedback, whereas on electricity their responses still differ. The detected Mackey–Glass interaction therefore depends on including the LSTM, which responds differently: its mean test error is lowest with scheduled feedback (0.649) and highest with self-fed training (0.758), whereas self-fed training is best on average for the RNN and GRU. On this task the LSTM is not a weak learner by validation error: its mean validation NRMSE across 90 factorial fits (0.734) is close to those of the GRU (0.740) and RNN (0.742). Excluding a family also changes the set of conditions compared.
+
+Electricity LSTM test NRMSE ranged from 1.0434 to 1.0761 across 90 factorial fits. Validation NRMSE ranged from 0.8905 to 0.9235. Of the 90 electricity LSTM fits, 24 selected the epoch-1 checkpoint, and 54 had validation NRMSE below that of the training-mean forecast (0.9067). This comparison characterizes the recipe and data.
+
+
+\subsection{Five-seed comparisons and lead-specific errors}
+\begin{table*}[!t]
+\caption{Follow-up. Means over five seeds and NRMSE seed SD.}\label{tab:6}
+\centering\small
+\begin{tabular}{llrrrrrr}
+\toprule
+Task & Model & Val NRMSE & Val MAE & Val bias & Test NRMSE & Test MAE & Test bias \\
+\midrule
+Mackey–Glass & RNN & 0.549 ± 0.041 & 0.100 & 0.010 & 0.562 ± 0.020 & 0.102 & 0.009 \\
+Mackey–Glass & LSTM & 0.518 ± 0.055 & 0.091 & 0.006 & 0.612 ± 0.072 & 0.107 & 0.004 \\
+Mackey–Glass & GRU & 0.570 ± 0.213 & 0.099 & 0.005 & 0.458 ± 0.128 & 0.082 & -0.007 \\
+Mackey–Glass & ESN & 0.014 ± 0.002 & 0.002 & 0.000 & 0.019 ± 0.002 & 0.003 & -0.000 \\
+Mackey–Glass & N-HiTS & 0.139 ± 0.012 & 0.024 & 0.004 & 0.138 ± 0.005 & 0.023 & -0.001 \\
+Mackey–Glass & PatchTST & 0.119 ± 0.006 & 0.020 & 0.001 & 0.124 ± 0.009 & 0.021 & -0.001 \\
+Electricity & RNN & 0.489 ± 0.023 & 121.889 & 58.828 & 0.616 ± 0.020 & 148.380 & -17.242 \\
+Electricity & LSTM & 0.902 ± 0.007 & 243.661 & 38.938 & 1.054 ± 0.013 & 292.376 & -37.010 \\
+Electricity & GRU & 0.302 ± 0.048 & 66.197 & -0.707 & 0.337 ± 0.049 & 71.968 & 5.086 \\
+Electricity & ESN & 0.554 ± 0.743 & 89.940 & -38.268 & 0.574 ± 0.405 & 73.171 & -8.793 \\
+Electricity & N-HiTS & 0.204 ± 0.003 & 44.207 & 4.078 & 0.230 ± 0.006 & 51.937 & 11.822 \\
+Electricity & PatchTST & 0.197 ± 0.003 & 38.414 & -7.665 & 0.215 ± 0.011 & 46.472 & 8.236 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+Table VI uses the same MAE and bias units as Table II. For validation NRMSE, PatchTST's interval [0.1935, 0.1998] includes the daily value. N-HiTS's interval [0.2009, 0.2072] excludes the daily value. These seed intervals do not measure uncertainty across time periods.
+
+\begin{table*}[!t]
+\caption{Follow-up test NRMSE by forecast lead. Model means over five seeds.}\label{tab:7}
+\centering\small
+\begin{tabular}{llrrrr}
+\toprule
+Task & Method & Lead 1 & Lead 20 & Lead 50 & Lead 100 \\
+\midrule
+Mackey–Glass & Persistence & 0.174 & 1.969 & 0.986 & 0.796 \\
+Mackey–Glass & RNN & 0.346 & 0.399 & 0.700 & 0.792 \\
+Mackey–Glass & LSTM & 0.407 & 0.388 & 0.775 & 0.770 \\
+Mackey–Glass & GRU & 0.078 & 0.328 & 0.421 & 0.688 \\
+Mackey–Glass & ESN & 0.002 & 0.006 & 0.019 & 0.029 \\
+Mackey–Glass & N-HiTS & 0.077 & 0.103 & 0.139 & 0.224 \\
+Mackey–Glass & PatchTST & 0.059 & 0.075 & 0.093 & 0.216 \\
+Electricity & Persistence & 0.322 & 1.065 & 0.636 & 1.053 \\
+Electricity & Daily seasonal naive & 0.114 & 0.263 & 0.190 & 0.293 \\
+Electricity & RNN & 0.547 & 0.538 & 0.544 & 0.683 \\
+Electricity & LSTM & 1.058 & 1.050 & 1.007 & 1.061 \\
+Electricity & GRU & 0.081 & 0.262 & 0.313 & 0.490 \\
+Electricity & ESN & 0.080 & 0.607 & 0.393 & 0.718 \\
+Electricity & N-HiTS & 0.110 & 0.188 & 0.210 & 0.298 \\
+Electricity & PatchTST & 0.097 & 0.177 & 0.207 & 0.278 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+Table VII shows where lead rankings change. Appendix C gives paired test differences. Mackey–Glass, reference ESN: intervals included zero for none. Holm-adjusted p below 0.05 for GRU, LSTM, N-HiTS, PatchTST, RNN. Intervals containing zero leave the direction inconclusive. Electricity, reference GRU: intervals included zero for ESN. Holm-adjusted p below 0.05 for LSTM, N-HiTS, PatchTST, RNN. Intervals containing zero leave the direction inconclusive.
+
+
+\section{Discussion}
+\noindent\textbf{RQ5 (horizon).} On Mackey–Glass the three best methods at lead 1 (ESN, PatchTST, N-HiTS) remain the best three at leads 20, 50 and 100. The GRU, nearly tied with N-HiTS at lead 1 (0.078 against 0.077), is far behind by lead 20 (0.328 against 0.103). On electricity the one-step ranking does not persist. ESN and GRU lead at step 1 (0.080, 0.081). PatchTST is lowest at leads 20 and 100 (0.177, 0.278), the daily seasonal naive is lowest at lead 50 (0.190), and the ESN error rises to 0.607, 0.393 and 0.718 at leads 20, 50 and 100.
+
+\begin{figure*}[!t]\centering\includegraphics[width=.81\textwidth]{lead_errors.png}
+\caption{Reused test split. Seed-mean NRMSE by lead. Deterministic baselines have no seed interval.}\label{fig:leads}\end{figure*}
+\noindent\textbf{Failure analysis.} The electricity LSTM produces nearly flat forecasts. Across validation windows, the median standard deviation of its predictions is 0.006 in scaled units, against 0.891 for the targets. This is consistent with its test error (1.054) being close to that of the training mean (1.048). At high load its mean signed error is -593.6 thousand source units, against -292.8 for the RNN and at most 13.3 in magnitude for the GRU, N-HiTS, PatchTST and ESN. Underforecasting high load risks too little reserve. In the lag scan, the GRU's lowest error is at zero shift, which gives no sign of a constant timing delay. These diagnostics do not establish why the LSTM failed. On Mackey–Glass, persistence error varies strongly across validation windows (per-window NRMSE 0.946 to 2.382) because a repeated last value depends on where the forecast starts in the oscillation.
+
+\noindent\textbf{Interpretation.} Bengio et al. \cite{ref5} used generated inputs to narrow the training-to-rollout mismatch. That mechanism might help explain the self-fed Mackey–Glass RNN and GRU results. The electricity GRU performed best with observed feedback and the study did not isolate the mechanism. Pascanu et al. \cite{ref3} motivate clipping as a safeguard against large gradients. In this study the pre-clip counts show where the safeguard acted, and the paired test results show limited accuracy evidence. With limited GPU memory, span 20 is worth checking on validation. Keep a daily repeat in comparisons on new load periods.
+
+\noindent\textbf{Limitations.} This revision followed prior inspection of the test periods. There is no unseen holdout. A later unseen time block or prospective load evaluation could change model or baseline rankings. Seed intervals measure training-seed variation. Serial dependence and time-span uncertainty remain. Wider validation-only learning-rate and budget checks could change the electricity LSTM comparison. A matched reservoir stability study and controlled interventions on the readout or radius would be needed to support a mechanism for extreme rollouts. Any claims of improvement over a seasonally aware system need repeated comparison on fresh load periods.
+
+\section{Conclusion}
+The preferred method depends on the series. The ESN has the lowest error on the synthetic series and is unreliable on load. Only the two direct forecasters beat a daily repeat on test, and no learned follow-up model does on validation. These results do not justify replacing the daily seasonal naive forecast without testing on a new load period. On Mackey–Glass, the architecture-by-feedback interaction is no longer detected once the LSTM is excluded, so we do not read it as a general difference among all three architectures.
+
+\noindent\textbf{Contributions.} Muhammed Nehan Poovan Kulathil led the study design, model setup and initial draft. Ahmed Nagi led the GPU experiments, results analysis and final manuscript and figure revisions.
+
+\noindent\textbf{AI disclosure.} OpenAI ChatGPT/Codex assisted with code drafting and editing, manuscript organization, figure-generation scripts, archive checks, analysis and LaTeX preparation. Codex searched for research papers, read and summarized source texts, and revised the bonus manuscript's related work. Anthropic Claude assisted with draft reviews, verification, the Type II HC3 implementation, revision instructions, drafting some related-work wording, suggested results and discussion wording, and an independent check of the leave-one-architecture-out analysis. The authors are responsible for the claims, results and presentation. The illustrations and plots are derived from study code and data. No generative-AI imagery is included.
+
+
+\begin{thebibliography}{00}
+\bibitem{ref1} M. C. Mackey and L. Glass, ``Oscillation and chaos in physiological control systems,'' \emph{Science}, vol. 197, no. 4300, pp. 287--289, Jul. 1977, doi: 10.1126/science.267326.
+\bibitem{ref11} J. L. Elman, ``Finding structure in time,'' \emph{Cogn. Sci.}, vol. 14, no. 2, pp. 179--211, Mar. 1990, doi: \nolinkurl{10.1207/s15516709cog1402_1}.
+\bibitem{ref12} S. Hochreiter and J. Schmidhuber, ``Long short-term memory,'' \emph{Neural Comput.}, vol. 9, no. 8, pp. 1735--1780, Nov. 1997, doi: 10.1162/neco.1997.9.8.1735.
+\bibitem{ref13} K. Cho \emph{et al.}, ``Learning phrase representations using RNN encoder--decoder for statistical machine translation,'' in \emph{Proc. Conf. Empirical Methods Nat. Lang. Process.}, 2014, pp. 1724--1734, doi: 10.3115/v1/D14-1179.
+\bibitem{ref14} H. Jaeger, ``The echo state approach to analysing and training recurrent neural networks,'' GMD--German National Research Center for Information Technology, Tech. Rep. 148, 2001.
+\bibitem{ref8} J. Chung, C. Gulcehre, K. Cho, and Y. Bengio, ``Empirical evaluation of gated recurrent neural networks on sequence modeling,'' presented at the Deep Learning and Representation Learning Workshop, NIPS, 2014, arXiv:1412.3555.
+\bibitem{ref9} K. Greff, R. K. Srivastava, J. Koutník, B. R. Steunebrink, and J. Schmidhuber, ``LSTM: A search space odyssey,'' \emph{IEEE Trans. Neural Netw. Learn. Syst.}, vol. 28, no. 10, pp. 2222--2232, Oct. 2017, doi: 10.1109/TNNLS.2016.2582924.
+\bibitem{ref3} R. Pascanu, T. Mikolov, and Y. Bengio, ``On the difficulty of training recurrent neural networks,'' in \emph{Proc. Int. Conf. Mach. Learn.}, vol. 28, 2013, pp. 1310--1318.
+\bibitem{ref4} C. Aicher, N. J. Foti, and E. B. Fox, ``Adaptively truncating backpropagation through time to control gradient bias,'' in \emph{Proc. Conf. Uncertainty Artif. Intell.}, vol. 115, 2020, pp. 799--808.
+\bibitem{ref5} S. Bengio, O. Vinyals, N. Jaitly, and N. Shazeer, ``Scheduled sampling for sequence prediction with recurrent neural networks,'' in \emph{Adv. Neural Inf. Process. Syst.}, vol. 28, 2015, pp. 1171--1179.
+\bibitem{ref10} S. Iacob and J. Dambre, ``Exploiting signal propagation delays to match task memory requirements in reservoir computing,'' \emph{Biomimetics}, vol. 9, no. 6, Art. no. 355, Jun. 2024, doi: 10.3390/biomimetics9060355.
+\bibitem{ref2} R. Godahewa, C. Bergmeir, G. Webb, R. Hyndman, and P. Montero-Manso, ``Electricity Hourly Dataset,'' version 3, Monash Time Series Forecasting Repository, Zenodo, Jun. 2020, doi: 10.5281/zenodo.4656140.
+\bibitem{ref20} A. Paszke \emph{et al.}, ``PyTorch: An imperative style, high-performance deep learning library,'' in \emph{Adv. Neural Inf. Process. Syst.}, vol. 32, 2019.
+\bibitem{ref21} C. R. Harris \emph{et al.}, ``Array programming with NumPy,'' \emph{Nature}, vol. 585, pp. 357--362, Sep. 2020, doi: 10.1038/s41586-020-2649-2.
+\bibitem{ref22} P. Virtanen \emph{et al.}, ``SciPy 1.0: Fundamental algorithms for scientific computing in Python,'' \emph{Nature Methods}, vol. 17, pp. 261--272, Mar. 2020, doi: 10.1038/s41592-019-0686-2.
+\bibitem{ref24} W. McKinney, ``Data structures for statistical computing in Python,'' in \emph{Proc. 9th Python Sci. Conf.}, 2010, pp. 56--61, doi: 10.25080/Majora-92bf1922-00a.
+\bibitem{ref23} S. Seabold and J. Perktold, ``Statsmodels: Econometric and statistical modeling with Python,'' in \emph{Proc. 9th Python Sci. Conf.}, 2010, pp. 92--96, doi: 10.25080/Majora-92bf1922-011.
+\bibitem{ref25} J. D. Hunter, ``Matplotlib: A 2D graphics environment,'' \emph{Comput. Sci. Eng.}, vol. 9, no. 3, pp. 90--95, 2007, doi: 10.1109/MCSE.2007.55.
+\bibitem{ref16} D. P. Kingma and J. Ba, ``Adam: A method for stochastic optimization,'' in \emph{Proc. Int. Conf. Learn. Representations}, 2015.
+\bibitem{ref15} P. J. Werbos, ``Backpropagation through time: What it does and how to do it,'' \emph{Proc. IEEE}, vol. 78, no. 10, pp. 1550--1560, Oct. 1990, doi: 10.1109/5.58337.
+\bibitem{ref6} C. Challu, K. G. Olivares, B. N. Oreshkin, F. Garza, M. Mergenthaler-Canseco, and A. Dubrawski, ``NHITS: Neural hierarchical interpolation for time series forecasting,'' in \emph{Proc. AAAI Conf. Artif. Intell.}, vol. 37, no. 6, 2023, pp. 6989--6997, doi: 10.1609/aaai.v37i6.25854.
+\bibitem{ref7} Y. Nie, N. H. Nguyen, P. Sinthong, and J. Kalagnanam, ``A time series is worth 64 words: Long-term forecasting with transformers,'' in \emph{Proc. Int. Conf. Learn. Representations}, 2023.
+\bibitem{ref19} J. G. MacKinnon and H. White, ``Some heteroskedasticity-consistent covariance matrix estimators with improved finite sample properties,'' \emph{J. Econometrics}, vol. 29, no. 3, pp. 305--325, 1985, doi: \nolinkurl{10.1016/0304-4076(85)90158-7}.
+\bibitem{ref17} Y. Benjamini and Y. Hochberg, ``Controlling the false discovery rate: A practical and powerful approach to multiple testing,'' \emph{J. Roy. Stat. Soc. B}, vol. 57, no. 1, pp. 289--300, 1995, doi: \nolinkurl{10.1111/j.2517-6161.1995.tb02031.x}.
+\bibitem{ref18} S. Holm, ``A simple sequentially rejective multiple test procedure,'' \emph{Scand. J. Statist.}, vol. 6, no. 2, pp. 65--70, 1979.
+\end{thebibliography}
+
+\onecolumn
+\section*{Appendix A. Data and implementation details}
+\noindent\textbf{Evidence.} RTX rerun exp\_f43a73eb913a9d4c, training source 2f38eb363aea.
+
+\begin{center}\small\textbf{Table A1. Split sizes and source-unit distribution.}\par\vspace{2pt}
+\begin{tabular}{llrrrrrrrr}
+\toprule
+Task & Split & Start & End excl. & N & Mean & SD & Min & Max & Used / eligible \\
+\midrule
+Mackey–Glass & train & 0 & 35000 & 35000 & 0.9297 & 0.2258 & 0.4121 & 1.322 & 512 / 1393 \\
+Mackey–Glass & val & 35000 & 42500 & 7500 & 0.9294 & 0.2255 & 0.413 & 1.321 & 48 / 74 \\
+Mackey–Glass & test & 42500 & 50000 & 7500 & 0.93 & 0.2268 & 0.4124 & 1.322 & 48 / 74 \\
+Electricity & train & 0 & 18412 & 18412 & 8.194e+05 & 3.202e+05 & 1.738e+04 & 1.791e+06 & 512 / 729 \\
+Electricity & val & 18412 & 22358 & 3946 & 7.657e+05 & 2.855e+05 & 1877 & 1.533e+06 & 38 / 38 \\
+Electricity & test & 22358 & 26304 & 3946 & 8.435e+05 & 3.365e+05 & 3.035e+05 & 1.602e+06 & 38 / 38 \\
+\bottomrule
+\end{tabular}\end{center}
+Training origin stride is 25 and evaluation origin stride is 100. If eligible origins exceed the caps, linspace integer indices cover the span including the first and last eligible origins. Mackey–Glass uses forward Euler with step 0.1, delay 17, coefficients 0.2 and 0.1, exponent 10, initial history 1.2, a 2,000-unit transient, and then samples once per simulated unit. The full archived series and each regenerated value agreed on this Windows machine.
+
+Windows 11, Python 3.12.10, RTX 5070 Ti, PyTorch 2.9.1 with CUDA 12.8, SciPy 1.18.1. Seeds 42, 123, 2026, 1701 and 3255. PyTorch CPU/CUDA, Python and NumPy seeds are set for each fit. Minibatch order uses seed plus epoch. The revised runner enforces deterministic routines except for N-HiTS CUDA interpolation backward and explicitly seeds the ARPACK starting vector.
+
+\noindent\textbf{Hardware verification.} The run capture and a current query agree on the NVIDIA GeForce RTX 5070 Ti and NVIDIA driver 595.79. The current run host reports an Intel Core i5-14600K and 64 GiB installed RAM. The run-time logs did not record the CPU and RAM separately.
+
+\begin{center}\small\textbf{Table A2. Selected validation-tuned hyperparameters.}\par\vspace{2pt}
+\begin{tabular}{lll}
+\toprule
+Task & Model & Selection \\
+\midrule
+Mackey–Glass & RNN & learning rate 0.001 \\
+Mackey–Glass & LSTM & learning rate 0.01 \\
+Mackey–Glass & GRU & learning rate 0.01 \\
+Mackey–Glass & ESN & radius 0.7, leak 0.3, ridge 0.0001 \\
+Mackey–Glass & N-HiTS & width 128, dropout 0.1, learning rate 0.003 \\
+Mackey–Glass & PatchTST & patch length 16, width 32, learning rate 0.01 \\
+Electricity & RNN & learning rate 0.0001 \\
+Electricity & LSTM & learning rate 0.0001 \\
+Electricity & GRU & learning rate 0.01 \\
+Electricity & ESN & radius 1.05, leak 0.3, ridge 0.001 \\
+Electricity & N-HiTS & width 128, dropout 0.1, learning rate 0.003 \\
+Electricity & PatchTST & patch length 16, width 32, learning rate 0.01 \\
+\bottomrule
+\end{tabular}\end{center}
+\noindent\textbf{ESN grid at 200 units.} radius 0.7, leak 0.3, ridge 0.0001 / radius 0.9, leak 0.5, ridge 0.0001 / radius 0.9, leak 0.8, ridge 0.001 / radius 1.05, leak 0.3, ridge 0.001 / radius 0.7, leak 0.8, ridge 0.01. The size sweep uses 200, 500 and 1,000 units.
+
+\noindent\textbf{N-HiTS grid.} width 64, dropout 0, learning rate 0.001 / width 64, dropout 0, learning rate 0.003 / width 64, dropout 0, learning rate 0.01 / width 128, dropout 0.1, learning rate 0.001 / width 128, dropout 0.1, learning rate 0.003. Its three stacks use pooling kernels 8/4/1 and downsample factors 24/5/1.
+
+\noindent\textbf{PatchTST grid.} patch length 16, width 32, learning rate 0.001 / patch length 16, width 32, learning rate 0.003 / patch length 16, width 32, learning rate 0.01 / patch length 12, width 64, learning rate 0.001 / patch length 20, width 64, learning rate 0.001. Four attention heads, patch stride half the patch length and dropout 0.1. The direct tuning uses the same reduced origin budgets and last checkpoint at three epochs.
+
+The regression audit used relative tolerance 0.00001 and absolute tolerance 0.000001. Of 324 recurrent records, 324 validation and 324 test NRMSE scores matched the archival precision check. Of 18 reservoir records, 0 validation and 0 test scores matched. All estimates above use the verified rerun.
+
+
+\clearpage
+\section*{Appendix B. Inference and supplementary figures}
+Mackey–Glass test means (always: LSTM 0.714, GRU 0.761, RNN 0.823 / never: GRU 0.589, RNN 0.649, LSTM 0.758). Electricity test means (always: GRU 0.375, RNN 0.643, LSTM 1.052 / never: GRU 0.697, RNN 0.737, LSTM 1.054).
+
+\begin{center}\includegraphics[width=\linewidth,height=2.4in,keepaspectratio]{feedback.png}\par\small Figure B1. Reused test NRMSE by feedback. Span and clipping averaged within seed. Points show 5-seed means, whiskers SD.\end{center}
+\begin{center}\includegraphics[width=\linewidth,height=2.4in,keepaspectratio]{esn.png}\par\small Figure B2. Reused test NRMSE by reservoir size. Colours denote seeds. Points are offset horizontally for legibility. Log scale.\end{center}
+\begin{center}\includegraphics[width=\linewidth,height=2.4in,keepaspectratio]{paired.png}\par\small Figure B3. Reused test NRMSE difference, method minus validation-selected reference. Points show five-seed mean and unadjusted 95\% paired t intervals.\end{center}
+
+\clearpage
+\section*{Appendix C. Per-seed results and paired inference}
+\begin{center}\small\textbf{Table C1. Paired follow-up differences in test NRMSE, method minus validation reference.}\par\vspace{2pt}
+\begin{tabular}{lllrrrr}
+\toprule
+Task & Method & Ref. & Mean & 95\% CI & p & Holm p \\
+\midrule
+Electricity & ESN & GRU & 0.238 & [-0.250, 0.725] & 0.248 & 0.248 \\
+Electricity & LSTM & GRU & 0.718 & [0.663, 0.772] & 3.39e-06 & 1.69e-05 \\
+Electricity & N-HiTS & GRU & -0.106 & [-0.172, -0.041] & 0.0108 & 0.0216 \\
+Electricity & PatchTST & GRU & -0.121 & [-0.188, -0.055] & 0.00703 & 0.0211 \\
+Electricity & RNN & GRU & 0.280 & [0.204, 0.356] & 0.000516 & 0.00207 \\
+Mackey–Glass & GRU & ESN & 0.439 & [0.282, 0.596] & 0.00149 & 0.00149 \\
+Mackey–Glass & LSTM & ESN & 0.593 & [0.503, 0.683] & 5.21e-05 & 0.000104 \\
+Mackey–Glass & N-HiTS & ESN & 0.119 & [0.115, 0.124] & 2.4e-07 & 1.2e-06 \\
+Mackey–Glass & PatchTST & ESN & 0.105 & [0.094, 0.117] & 1.49e-05 & 4.46e-05 \\
+Mackey–Glass & RNN & ESN & 0.544 & [0.517, 0.570] & 5.85e-07 & 2.34e-06 \\
+\bottomrule
+\end{tabular}\end{center}
+\begin{center}\small\textbf{Table C2. Residual diagnostics on log(1 + test NRMSE).}\par\vspace{2pt}
+\begin{tabular}{llrr}
+\toprule
+Task & Specification & Shapiro p & Breusch–Pagan p \\
+\midrule
+Electricity & all & 4.76e-13 & 2.26e-08 \\
+Electricity & without LSTM & 9.91e-05 & 0.000369 \\
+Mackey–Glass & all & 0.0697 & 0.000964 \\
+Mackey–Glass & without LSTM & 0.233 & 0.000611 \\
+\bottomrule
+\end{tabular}\end{center}
+The tests do not account for serial dependence of validation or test windows. HC3 addresses heteroscedasticity within the model's working covariance assumptions.
+
+\begin{center}\includegraphics[width=\linewidth,height=3.15in,keepaspectratio]{example.png}\par\small Figure C1. First retained test window at seed 42. Illustrative traces can vary from the pooled rankings.\end{center}
+
+\clearpage
+\section*{Appendix C continued. Training curves and load error diagnostics}
+\begin{center}\includegraphics[width=\linewidth,height=3.1in,keepaspectratio]{training.png}\par\small Figure C2. Seed 42 validation-selected recurrent recipes. Train loss at each epoch and free-running validation at candidate checkpoints.\end{center}
+\begin{center}\small\textbf{Table C3. Electricity test. Error by realized direction, averaged over five seeds.}\par\vspace{2pt}
+\begin{tabular}{lrrrr}
+\toprule
+Method & Rise NRMSE & Fall NRMSE & Rise bias & Fall bias \\
+\midrule
+RNN & 0.675 & 0.547 & -25.171 & -8.936 \\
+LSTM & 1.052 & 1.057 & -67.016 & -5.581 \\
+GRU & 0.334 & 0.337 & -8.266 & 19.070 \\
+ESN & 0.579 & 0.567 & -16.520 & -0.700 \\
+N-HiTS & 0.235 & 0.225 & 11.549 & 12.107 \\
+PatchTST & 0.221 & 0.209 & 7.532 & 8.974 \\
+\bottomrule
+\end{tabular}\end{center}
+Signed error is in thousands of electricity source units. Direction uses the realized step-to-step change. High load means at or above the training 90th percentile. Hour-of-day cells use the source clock. The lag check subtracts each window's mean separately from forecast and observed values and compares normalized squared errors over overlap for integer shifts from −12 to 12. These are descriptive reused-test checks.
+
+Across the electricity LSTM fits, the median L2 displacement from initialization to the selected checkpoint was 0.759.
+
+
+\clearpage
+\section*{Appendix D. Validation and test performance by lead}
+\begin{center}\small\textbf{Mackey–Glass val NRMSE at the stated lead. Five fitted seeds.}\par\vspace{2pt}
+\begin{tabular}{lrrrr}
+\toprule
+Forecast & Lead 1 & Lead 20 & Lead 50 & Lead 100 \\
+\midrule
+Persistence & 0.1682 & 1.8741 & 0.7111 & 0.7547 \\
+Training mean & 1.0946 & 0.8643 & 1.1475 & 1.1747 \\
+RNN & 0.2931 & 0.3155 & 0.4874 & 0.6988 \\
+LSTM & 0.3244 & 0.3166 & 0.5079 & 0.7493 \\
+GRU & 0.0795 & 0.3938 & 0.4657 & 0.6577 \\
+ESN & 0.0014 & 0.0073 & 0.0115 & 0.0263 \\
+N-HiTS & 0.0731 & 0.1001 & 0.1194 & 0.2074 \\
+PatchTST & 0.0642 & 0.0802 & 0.0873 & 0.2017 \\
+\bottomrule
+\end{tabular}\end{center}
+\begin{center}\small\textbf{Mackey–Glass test NRMSE at the stated lead. Five fitted seeds.}\par\vspace{2pt}
+\begin{tabular}{lrrrr}
+\toprule
+Forecast & Lead 1 & Lead 20 & Lead 50 & Lead 100 \\
+\midrule
+Persistence & 0.1743 & 1.9692 & 0.9855 & 0.7956 \\
+Training mean & 1.1953 & 1.0178 & 0.6812 & 1.2308 \\
+RNN & 0.3463 & 0.3989 & 0.6997 & 0.7923 \\
+LSTM & 0.4073 & 0.3877 & 0.7754 & 0.7700 \\
+GRU & 0.0776 & 0.3282 & 0.4206 & 0.6879 \\
+ESN & 0.0018 & 0.0064 & 0.0191 & 0.0291 \\
+N-HiTS & 0.0766 & 0.1032 & 0.1387 & 0.2241 \\
+PatchTST & 0.0594 & 0.0748 & 0.0929 & 0.2161 \\
+\bottomrule
+\end{tabular}\end{center}
+\begin{center}\small\textbf{Electricity val NRMSE at the stated lead. Five fitted seeds.}\par\vspace{2pt}
+\begin{tabular}{lrrrr}
+\toprule
+Forecast & Lead 1 & Lead 20 & Lead 50 & Lead 100 \\
+\midrule
+Persistence & 0.1974 & 0.8740 & 0.4932 & 0.8976 \\
+Daily seasonal naive & 0.0904 & 0.0873 & 0.1885 & 0.2436 \\
+Training mean & 0.8963 & 0.8576 & 0.8908 & 0.8852 \\
+RNN & 0.3832 & 0.3408 & 0.4712 & 0.4968 \\
+LSTM & 0.8711 & 0.8495 & 0.8876 & 0.8838 \\
+GRU & 0.0830 & 0.1391 & 0.2591 & 0.3871 \\
+ESN & 0.0963 & 0.0994 & 0.5144 & 0.7021 \\
+N-HiTS & 0.1395 & 0.1404 & 0.1771 & 0.1956 \\
+PatchTST & 0.1149 & 0.1136 & 0.1943 & 0.2250 \\
+\bottomrule
+\end{tabular}\end{center}
+\begin{center}\small\textbf{Electricity test NRMSE at the stated lead. Five fitted seeds.}\par\vspace{2pt}
+\begin{tabular}{lrrrr}
+\toprule
+Forecast & Lead 1 & Lead 20 & Lead 50 & Lead 100 \\
+\midrule
+Persistence & 0.3219 & 1.0654 & 0.6363 & 1.0531 \\
+Daily seasonal naive & 0.1135 & 0.2631 & 0.1897 & 0.2933 \\
+Training mean & 1.0733 & 1.0417 & 1.0000 & 1.0563 \\
+RNN & 0.5470 & 0.5382 & 0.5440 & 0.6832 \\
+LSTM & 1.0584 & 1.0504 & 1.0071 & 1.0613 \\
+GRU & 0.0809 & 0.2620 & 0.3134 & 0.4904 \\
+ESN & 0.0797 & 0.6065 & 0.3932 & 0.7179 \\
+N-HiTS & 0.1105 & 0.1883 & 0.2098 & 0.2983 \\
+PatchTST & 0.0965 & 0.1767 & 0.2070 & 0.2784 \\
+\bottomrule
+\end{tabular}\end{center}
+In each block a lead pools squared residuals across the eligible origins at that lead and divides the square root by training SD. Fitted rows average those per-seed results. The source-unit tables are in the results folder.
+
+
+\clearpage
+\section*{Appendix E. Individual follow-up fits}
+\begin{center}\small\textbf{Table E1. Both splits for every follow-up fit. Units as in Table II.}\end{center}
+\begingroup\footnotesize
+\begin{longtable}{llrrrrrrr}
+\toprule
+Task & Model & Seed & Val NRMSE & Val MAE & Val bias & Test NRMSE & Test MAE & Test bias \\
+\midrule\endfirsthead
+\toprule
+Task & Model & Seed & Val NRMSE & Val MAE & Val bias & Test NRMSE & Test MAE & Test bias \\
+\midrule\endhead
+Electricity & ESN & 42 & 0.2188 & 48.281 & 20.040 & 1.0311 & 93.849 & -27.938 \\
+Electricity & ESN & 123 & 0.2171 & 44.607 & 5.222 & 0.3239 & 55.655 & 16.875 \\
+Electricity & ESN & 1701 & 0.2282 & 49.595 & 5.330 & 0.2519 & 53.012 & 12.655 \\
+Electricity & ESN & 2026 & 1.8834 & 261.699 & -223.550 & 1.0030 & 107.308 & -53.209 \\
+Electricity & ESN & 3255 & 0.2206 & 45.520 & 1.618 & 0.2610 & 56.031 & 7.652 \\
+Electricity & GRU & 42 & 0.3166 & 64.402 & -9.736 & 0.3812 & 78.736 & 3.108 \\
+Electricity & GRU & 123 & 0.2740 & 64.222 & 43.013 & 0.3751 & 79.562 & 57.980 \\
+Electricity & GRU & 1701 & 0.2318 & 52.791 & 25.313 & 0.2619 & 56.972 & 29.567 \\
+Electricity & GRU & 2026 & 0.3361 & 74.823 & -7.816 & 0.3196 & 70.086 & -8.873 \\
+Electricity & GRU & 3255 & 0.3496 & 74.746 & -54.310 & 0.3455 & 74.484 & -56.353 \\
+Electricity & LSTM & 42 & 0.8910 & 245.437 & -5.429 & 1.0761 & 298.120 & -81.420 \\
+Electricity & LSTM & 123 & 0.9082 & 243.039 & 57.409 & 1.0464 & 290.056 & -18.490 \\
+Electricity & LSTM & 1701 & 0.9065 & 243.051 & 54.524 & 1.0470 & 290.336 & -21.333 \\
+Electricity & LSTM & 2026 & 0.8976 & 243.651 & 33.744 & 1.0546 & 292.912 & -42.335 \\
+Electricity & LSTM & 3255 & 0.9068 & 243.128 & 54.443 & 1.0474 & 290.459 & -21.471 \\
+Electricity & N-HiTS & 42 & 0.2046 & 43.768 & -0.168 & 0.2256 & 50.561 & 3.806 \\
+Electricity & N-HiTS & 123 & 0.2054 & 45.739 & 7.267 & 0.2293 & 51.397 & 17.807 \\
+Electricity & N-HiTS & 1701 & 0.2071 & 44.460 & 5.222 & 0.2393 & 54.065 & 9.319 \\
+Electricity & N-HiTS & 2026 & 0.2007 & 42.626 & -0.812 & 0.2247 & 50.915 & 12.020 \\
+Electricity & N-HiTS & 3255 & 0.2024 & 44.439 & 8.881 & 0.2326 & 52.746 & 16.157 \\
+Electricity & PatchTST & 42 & 0.2005 & 40.259 & -7.377 & 0.1985 & 43.710 & 10.381 \\
+Electricity & PatchTST & 123 & 0.1966 & 37.721 & -6.619 & 0.2156 & 45.575 & 4.830 \\
+Electricity & PatchTST & 1701 & 0.1955 & 38.026 & -9.417 & 0.2169 & 46.490 & 6.004 \\
+Electricity & PatchTST & 2026 & 0.1936 & 37.718 & -8.379 & 0.2162 & 47.026 & 8.267 \\
+Electricity & PatchTST & 3255 & 0.1969 & 38.345 & -6.535 & 0.2288 & 49.559 & 11.700 \\
+Electricity & RNN & 42 & 0.4904 & 116.650 & 45.993 & 0.6277 & 148.118 & -30.105 \\
+Electricity & RNN & 123 & 0.4758 & 118.865 & 60.441 & 0.6062 & 143.939 & -15.631 \\
+Electricity & RNN & 1701 & 0.5283 & 136.703 & 63.667 & 0.6411 & 161.686 & -12.199 \\
+Electricity & RNN & 2026 & 0.4771 & 116.281 & 55.576 & 0.6174 & 146.070 & -20.475 \\
+Electricity & RNN & 3255 & 0.4743 & 120.947 & 68.463 & 0.5892 & 142.084 & -7.800 \\
+Mackey–Glass & ESN & 42 & 0.0166 & 0.003 & -0.000 & 0.0217 & 0.003 & 0.000 \\
+Mackey–Glass & ESN & 123 & 0.0126 & 0.002 & 0.000 & 0.0159 & 0.003 & -0.000 \\
+Mackey–Glass & ESN & 1701 & 0.0135 & 0.002 & 0.000 & 0.0195 & 0.003 & -0.000 \\
+Mackey–Glass & ESN & 2026 & 0.0129 & 0.002 & 0.000 & 0.0168 & 0.003 & -0.000 \\
+Mackey–Glass & ESN & 3255 & 0.0161 & 0.003 & 0.000 & 0.0194 & 0.003 & -0.000 \\
+Mackey–Glass & GRU & 42 & 0.5382 & 0.098 & -0.004 & 0.4796 & 0.084 & -0.020 \\
+Mackey–Glass & GRU & 123 & 0.3567 & 0.060 & 0.010 & 0.2902 & 0.050 & -0.002 \\
+Mackey–Glass & GRU & 1701 & 0.9085 & 0.157 & 0.039 & 0.6372 & 0.111 & 0.028 \\
+Mackey–Glass & GRU & 2026 & 0.6112 & 0.113 & -0.042 & 0.4843 & 0.090 & -0.056 \\
+Mackey–Glass & GRU & 3255 & 0.4335 & 0.070 & 0.022 & 0.3966 & 0.073 & 0.016 \\
+Mackey–Glass & LSTM & 42 & 0.5176 & 0.092 & 0.003 & 0.5526 & 0.098 & 0.002 \\
+Mackey–Glass & LSTM & 123 & 0.4958 & 0.089 & 0.012 & 0.5786 & 0.103 & 0.011 \\
+Mackey–Glass & LSTM & 1701 & 0.4421 & 0.079 & 0.014 & 0.5558 & 0.097 & 0.013 \\
+Mackey–Glass & LSTM & 2026 & 0.5472 & 0.097 & 0.000 & 0.6529 & 0.116 & -0.002 \\
+Mackey–Glass & LSTM & 3255 & 0.5876 & 0.098 & 0.003 & 0.7177 & 0.120 & -0.002 \\
+Mackey–Glass & N-HiTS & 42 & 0.1396 & 0.024 & 0.006 & 0.1436 & 0.023 & -0.007 \\
+Mackey–Glass & N-HiTS & 123 & 0.1227 & 0.021 & 0.001 & 0.1308 & 0.022 & 0.000 \\
+Mackey–Glass & N-HiTS & 1701 & 0.1443 & 0.024 & -0.001 & 0.1359 & 0.022 & -0.002 \\
+Mackey–Glass & N-HiTS & 2026 & 0.1539 & 0.027 & 0.013 & 0.1409 & 0.024 & 0.005 \\
+Mackey–Glass & N-HiTS & 3255 & 0.1347 & 0.023 & 0.003 & 0.1393 & 0.024 & -0.002 \\
+Mackey–Glass & PatchTST & 42 & 0.1130 & 0.019 & 0.001 & 0.1211 & 0.020 & -0.001 \\
+Mackey–Glass & PatchTST & 123 & 0.1241 & 0.021 & 0.001 & 0.1217 & 0.020 & 0.000 \\
+Mackey–Glass & PatchTST & 1701 & 0.1233 & 0.021 & 0.001 & 0.1343 & 0.023 & -0.003 \\
+Mackey–Glass & PatchTST & 2026 & 0.1215 & 0.021 & 0.003 & 0.1307 & 0.022 & 0.002 \\
+Mackey–Glass & PatchTST & 3255 & 0.1128 & 0.020 & -0.001 & 0.1123 & 0.018 & -0.002 \\
+Mackey–Glass & RNN & 42 & 0.5185 & 0.095 & 0.008 & 0.5514 & 0.100 & 0.008 \\
+Mackey–Glass & RNN & 123 & 0.6102 & 0.110 & 0.012 & 0.5562 & 0.103 & 0.010 \\
+Mackey–Glass & RNN & 1701 & 0.5723 & 0.105 & 0.014 & 0.5540 & 0.103 & 0.013 \\
+Mackey–Glass & RNN & 2026 & 0.5166 & 0.092 & 0.007 & 0.5983 & 0.104 & 0.006 \\
+Mackey–Glass & RNN & 3255 & 0.5295 & 0.097 & 0.008 & 0.5517 & 0.100 & 0.008 \\
+\bottomrule
+\end{longtable}\endgroup
+
+\clearpage
+\section*{Appendix F. Original three-seed factorial}
+This appendix uses the original three seeds from the same final RTX run. It is a sensitivity comparison with the complete five-seed primary analysis. The factorial tests use the reused test split. The original validation-selected recipes and five-seed follow-up stay fixed.
+
+\begin{center}\small\textbf{Mackey–Glass. All recurrent models. Type II tests of log(1 + test NRMSE).}\par\vspace{2pt}
+\begin{tabular}{lrrrrr}
+\toprule
+Term & Res. df & OLS F & BH q & HC3 F & BH q (HC3) \\
+\midrule
+Seed & 106 & 1.50 & 0.52 & 0.93 & 0.905 \\
+Arch & 106 & 2.43 & 0.362 & 1.93 & 0.603 \\
+Span & 106 & 0.86 & 0.683 & 0.68 & 0.905 \\
+Clip & 106 & 4.08 & 0.245 & 2.67 & 0.562 \\
+Feedback & 106 & 6.40 & 0.019 & 5.50 & 0.0426 \\
+Arch × Span & 106 & 0.90 & 0.683 & 0.59 & 0.905 \\
+Arch × Clip & 106 & 0.35 & 0.754 & 0.19 & 0.905 \\
+Span × Clip & 106 & 1.66 & 0.518 & 0.98 & 0.905 \\
+Arch × Feedback & 106 & 7.56 & 0.00034 & 4.30 & 0.0426 \\
+Span × Feedback & 106 & 0.66 & 0.712 & 0.34 & 0.905 \\
+Clip × Feedback & 106 & 2.22 & 0.362 & 1.20 & 0.905 \\
+Arch × Span × Clip & 106 & 0.68 & 0.712 & 0.41 & 0.905 \\
+Arch × Span × Feedback & 106 & 0.83 & 0.712 & 0.68 & 0.905 \\
+Arch × Clip × Feedback & 106 & 0.42 & 0.796 & 0.26 & 0.905 \\
+Span × Clip × Feedback & 106 & 1.28 & 0.567 & 0.73 & 0.905 \\
+Arch × Span × Clip × Feedback & 106 & 1.07 & 0.683 & 0.70 & 0.905 \\
+\bottomrule
+\end{tabular}\end{center}
+\begin{center}\small\textbf{Mackey–Glass. Without LSTM. Type II tests of log(1 + test NRMSE).}\par\vspace{2pt}
+\begin{tabular}{lrrrrr}
+\toprule
+Term & Res. df & OLS F & BH q & HC3 F & BH q (HC3) \\
+\midrule
+Arch & 70 & 5.74 & 0.144 & 3.72 & 0.391 \\
+Span & 70 & 0.37 & 0.707 & 0.26 & 0.785 \\
+Clip & 70 & 4.93 & 0.148 & 3.20 & 0.391 \\
+Feedback & 70 & 17.89 & 7.95e-06 & 16.22 & 2.44e-05 \\
+Arch × Span & 70 & 0.35 & 0.707 & 0.32 & 0.785 \\
+Arch × Clip & 70 & 0.27 & 0.707 & 0.18 & 0.785 \\
+Span × Clip & 70 & 1.94 & 0.471 & 0.95 & 0.785 \\
+Arch × Feedback & 70 & 0.39 & 0.707 & 0.24 & 0.785 \\
+Span × Feedback & 70 & 1.30 & 0.644 & 0.54 & 0.785 \\
+Clip × Feedback & 70 & 1.16 & 0.644 & 0.82 & 0.785 \\
+Arch × Span × Clip & 70 & 0.58 & 0.707 & 0.32 & 0.785 \\
+Arch × Span × Feedback & 70 & 1.10 & 0.644 & 0.78 & 0.785 \\
+Arch × Clip × Feedback & 70 & 0.48 & 0.707 & 0.26 & 0.785 \\
+Span × Clip × Feedback & 70 & 1.05 & 0.644 & 0.79 & 0.785 \\
+Arch × Span × Clip × Feedback & 70 & 1.71 & 0.471 & 1.06 & 0.785 \\
+\bottomrule
+\end{tabular}\end{center}
+
+\clearpage
+\section*{Appendix F continued. Original electricity factorial}
+\begin{center}\small\textbf{Electricity. All recurrent models. Type II tests of log(1 + test NRMSE).}\par\vspace{2pt}
+\begin{tabular}{lrrrrr}
+\toprule
+Term & Res. df & OLS F & BH q & HC3 F & BH q (HC3) \\
+\midrule
+Seed & 106 & 3.57 & 0.127 & 2.51 & 0.345 \\
+Arch & 106 & 415.69 & 1.08e-49 & 492.90 & 3.34e-53 \\
+Span & 106 & 1.67 & 0.46 & 1.49 & 0.688 \\
+Clip & 106 & 0.30 & 0.719 & 0.20 & 0.938 \\
+Feedback & 106 & 32.27 & 6.06e-11 & 17.96 & 1.02e-06 \\
+Arch × Span & 106 & 0.81 & 0.693 & 1.23 & 0.688 \\
+Arch × Clip & 106 & 0.25 & 0.842 & 0.15 & 0.938 \\
+Span × Clip & 106 & 0.24 & 0.842 & 0.21 & 0.938 \\
+Arch × Feedback & 106 & 18.92 & 6.06e-11 & 12.88 & 1.12e-07 \\
+Span × Feedback & 106 & 1.43 & 0.46 & 0.82 & 0.92 \\
+Clip × Feedback & 106 & 1.60 & 0.46 & 1.23 & 0.688 \\
+Arch × Span × Clip & 106 & 0.25 & 0.911 & 0.16 & 0.956 \\
+Arch × Span × Feedback & 106 & 1.21 & 0.538 & 0.79 & 0.938 \\
+Arch × Clip × Feedback & 106 & 1.62 & 0.46 & 0.91 & 0.92 \\
+Span × Clip × Feedback & 106 & 0.85 & 0.693 & 0.45 & 0.938 \\
+Arch × Span × Clip × Feedback & 106 & 0.97 & 0.693 & 0.46 & 0.938 \\
+\bottomrule
+\end{tabular}\end{center}
+\begin{center}\small\textbf{Electricity. Without LSTM. Type II tests of log(1 + test NRMSE).}\par\vspace{2pt}
+\begin{tabular}{lrrrrr}
+\toprule
+Term & Res. df & OLS F & BH q & HC3 F & BH q (HC3) \\
+\midrule
+Arch & 70 & 41.54 & 9.46e-08 & 26.93 & 1.48e-05 \\
+Span & 70 & 1.68 & 0.501 & 1.46 & 0.814 \\
+Clip & 70 & 0.30 & 0.726 & 0.20 & 0.814 \\
+Feedback & 70 & 31.91 & 2.12e-09 & 17.61 & 9.55e-06 \\
+Arch × Span & 70 & 0.53 & 0.726 & 0.39 & 0.814 \\
+Arch × Clip & 70 & 0.23 & 0.726 & 0.15 & 0.814 \\
+Span × Clip & 70 & 0.24 & 0.789 & 0.21 & 0.814 \\
+Arch × Feedback & 70 & 14.89 & 2.05e-05 & 10.39 & 0.000559 \\
+Span × Feedback & 70 & 1.43 & 0.501 & 0.82 & 0.814 \\
+Clip × Feedback & 70 & 1.60 & 0.501 & 1.18 & 0.814 \\
+Arch × Span × Clip & 70 & 0.25 & 0.789 & 0.22 & 0.814 \\
+Arch × Span × Feedback & 70 & 1.13 & 0.652 & 0.66 & 0.814 \\
+Arch × Clip × Feedback & 70 & 1.63 & 0.501 & 1.13 & 0.814 \\
+Span × Clip × Feedback & 70 & 0.85 & 0.726 & 0.44 & 0.814 \\
+Arch × Span × Clip × Feedback & 70 & 1.01 & 0.678 & 0.52 & 0.814 \\
+\bottomrule
+\end{tabular}\end{center}
+
+\clearpage
+\section*{Appendix F continued. Interpretation across seed counts}
+Moving from three to five factorial seeds changed the q = 0.05 decision for 4 ordinary and 2 HC3 tests across the full and LSTM-exclusion models. One paired contrast changed direction classification (Mackey–Glass GRU clipping, from inconclusive to lower error with clipping). Feedback-policy rankings did not change. Mackey–Glass interaction HC3 q moved from 0.0426 to 0.0279. Electricity interaction HC3 q moved from 1.12e-07 to 1.48e-17. The Mackey–Glass architecture main effect crossed the HC3 threshold, from q 0.603 to 0.0317. A threshold crossing or rank change is descriptive and does not establish stability across time periods.
+
+\begin{center}\small\textbf{Changed results between the original three seeds and the full five.}\end{center}
+\begingroup\footnotesize
+\begin{longtable}{p{.70in}p{.90in}p{1.54in}p{1.00in}p{.84in}p{.84in}}
+\toprule
+Task & Scope & Term or comparison & Measure & Three & Five \\
+\midrule\endfirsthead
+\toprule
+Task & Scope & Term or comparison & Measure & Three & Five \\
+\midrule\endhead
+Mackey–Glass & all recurrent & Arch & BH q & 0.362 & 0.0216 \\
+Electricity & all recurrent & Seed & BH q & 0.127 & 0.0214 \\
+Electricity & all recurrent & Arch × Span × Feedback & BH q & 0.538 & 0.0485 \\
+Mackey–Glass & all recurrent & Arch & BH q (HC3) & 0.603 & 0.0317 \\
+Mackey–Glass & without LSTM & Arch & BH q & 0.144 & 0.00359 \\
+Mackey–Glass & without LSTM & Arch & BH q (HC3) & 0.391 & 0.0148 \\
+Mackey–Glass & matched contrasts & GRU clipping on minus off & 95\% CI direction & inconclusive & lower \\
+\bottomrule
+\end{longtable}\endgroup
+\begin{center}\small\textbf{Finite reservoir test failures above post hoc threshold 5.}\par\vspace{2pt}
+\begin{tabular}{llr}
+\toprule
+Task & Three seeds & Five seeds \\
+\midrule
+Mackey–Glass & 0/9 & 0/15 \\
+Electricity & 4/9 & 7/15 \\
+\bottomrule
+\end{tabular}\end{center}
+The results folder contains the original per-fit table, three-seed matched contrasts and three-seed residual diagnostics.
+
+
+\clearpage
+\section*{Appendix G. Post hoc gradient norms and stability}
+\begin{center}\small\textbf{Table G1. Pre-clip gradient norm by task, architecture and clipping setting. Threshold columns count updates.}\par\vspace{2pt}
+\begin{tabular}{lllrrrrrr}
+\toprule
+Task & Model & Clip & Fits & Updates & Median & 95th pct. & Norm > 1 & Norm > 10 \\
+\midrule
+Mackey–Glass & RNN & off & 45 & 10,800 & 0.372 & 12.967 & 3,881 & 765 \\
+Mackey–Glass & RNN & 1.0 & 45 & 10,800 & 0.672 & 28.568 & 4,845 & 1,716 \\
+Mackey–Glass & LSTM & off & 45 & 10,800 & 0.147 & 2.846 & 1,839 & 58 \\
+Mackey–Glass & LSTM & 1.0 & 45 & 10,800 & 0.322 & 7.533 & 3,260 & 288 \\
+Mackey–Glass & GRU & off & 45 & 10,800 & 0.205 & 3.560 & 2,419 & 71 \\
+Mackey–Glass & GRU & 1.0 & 45 & 10,800 & 0.364 & 9.296 & 3,643 & 489 \\
+Electricity & RNN & off & 45 & 10,800 & 1.230 & 2.639 & 6,049 & 36 \\
+Electricity & RNN & 1.0 & 45 & 10,800 & 1.198 & 2.781 & 5,866 & 53 \\
+Electricity & LSTM & off & 45 & 10,800 & 0.414 & 0.773 & 6 & 0 \\
+Electricity & LSTM & 1.0 & 45 & 10,800 & 0.414 & 0.772 & 6 & 0 \\
+Electricity & GRU & off & 45 & 10,800 & 0.192 & 3.944 & 2,294 & 120 \\
+Electricity & GRU & 1.0 & 45 & 10,800 & 0.388 & 10.456 & 3,854 & 587 \\
+\bottomrule
+\end{tabular}\end{center}
+Each denominator pools all 240 updates from 45 recurrent fits, spanning five seeds, three truncation settings and three feedback policies. Norms are recorded before any gradient clipping. Both strict thresholds were chosen after the run as descriptive thresholds. For clipping-off fits they indicate how often the norm crossed each threshold. The total number of updates is the denominator for both counts. Pooled updates are repeated observations within fits, so these counts are descriptive.
+
+The recurrent factorial recorded 0 diverged fits out of 540, with every run marked successful. The 30 ESN sweep fits have no backpropagation gradient. The extreme finite electricity ESN forecasts are reported in RQ4 and Figure B2.
+
+
+\clearpage
+\section*{Appendix H. Post hoc training timing}
+\begin{center}\small\textbf{Table H1. Per-fit training time by task and recurrent architecture (mean ± sample SD).}\par\vspace{2pt}
+\begin{tabular}{llrrrr}
+\toprule
+Task & Model & Fits & Seconds/epoch (2–30) & Reached MSE ≤ 0.1 & Seconds to target \\
+\midrule
+Mackey–Glass & RNN & 90 & 1.04 ± 0.21 & 60 & 4.51 ± 1.07 \\
+Mackey–Glass & LSTM & 90 & 1.13 ± 0.26 & 60 & 3.52 ± 0.85 \\
+Mackey–Glass & GRU & 90 & 1.03 ± 0.28 & 60 & 2.15 ± 0.59 \\
+Electricity & RNN & 90 & 1.01 ± 0.25 & 0 & — \\
+Electricity & LSTM & 90 & 1.10 ± 0.28 & 0 & — \\
+Electricity & GRU & 90 & 1.07 ± 0.25 & 60 & 3.30 ± 0.78 \\
+\bottomrule
+\end{tabular}\end{center}
+The first timing column averages each fit's mean training time over epochs 2–30. Time to target is cumulative training time, including epoch 1, through the first epoch with mean training MSE at or below 0.1. Both measures exclude validation and testing. The rightmost column summarizes only fits that reached the threshold. An empty group is shown with a dash. All figures are descriptive and post hoc.
+
+
+\end{document}

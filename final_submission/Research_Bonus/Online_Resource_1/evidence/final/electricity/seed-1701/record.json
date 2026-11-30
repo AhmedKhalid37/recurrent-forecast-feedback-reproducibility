@@ -1,0 +1,35 @@
+{
+  "task": "electricity",
+  "configuration": {
+    "lr": 0.01,
+    "d_model": 16,
+    "layers": 2,
+    "top_k": 3
+  },
+  "seed": 1701,
+  "trial": null,
+  "status": "ok",
+  "parameters": 95140,
+  "best_epoch": 46,
+  "validation_nrmse": 0.19003230834458845,
+  "epochs": 66,
+  "train_seconds": 164.5713168999937,
+  "peak_gpu_memory_mib": 210.23779296875,
+  "weights_sha256": "7adb836500c365d73577b134e40a1c11770b95d610b7214a1cb398dea0b24a49",
+  "test": {
+    "rmse_rollout": 77505.79253036619,
+    "rmse_rollout_norm": 0.2420574111908046,
+    "mae": 52924.752770380066,
+    "signed_error": 21187.948286338444,
+    "rmse_1": 49232.15606780588,
+    "rmse_20": 51634.379242535855,
+    "rmse_50": 77045.92827102363,
+    "rmse_100": 100848.65914325572,
+    "nrmse_1": 0.15375635621615968,
+    "nrmse_20": 0.16125871060534777,
+    "nrmse_50": 0.24062121463721117,
+    "nrmse_100": 0.3149592379784547
+  },
+  "predictions_sha256": "83d81562384992dd8fe2de810c6418a4c245756df9855d42779d42c3a9b652ec",
+  "wall_seconds": 165.6596728000004
+}

@@ -1,0 +1,69 @@
+{
+  "esn_size": 1000,
+  "dataset": "electricity",
+  "architecture": "ESN",
+  "seed": 1701,
+  "status": "ok",
+  "diverged": false,
+  "esn_fit_states": 6000,
+  "esn_spectral_radius_target": 1.05,
+  "esn_leak": 0.3,
+  "esn_ridge": 0.001,
+  "trainable_parameters": 1002,
+  "esn_initial_radius": 1.8585778722973934,
+  "esn_radius_fallback": false,
+  "esn_input_readout": 1.4377699885436441,
+  "esn_readout_norm": 56.54945794275587,
+  "total_wall_seconds": 5.970194400000764,
+  "training_seconds": 5.707945500002097,
+  "compute_device": "cuda:0",
+  "gpu_name": "NVIDIA GeForce RTX 5070 Ti",
+  "peak_gpu_memory_mb": 204.2880859375,
+  "gradient_norm_mean": null,
+  "gradient_norm_p95": null,
+  "optimizer_updates": 1,
+  "train_origins": 6000,
+  "val_origins": 38,
+  "test_origins": 38,
+  "val_rmse_rollout": 91051.52213646591,
+  "val_rmse_rollout_norm": 0.2843619168812471,
+  "val_mae": 64654.45072794434,
+  "val_signed_error": 41404.74223588439,
+  "val_rmse_1": 35610.46416516959,
+  "val_rmse_20": 55360.56652949192,
+  "val_rmse_50": 85103.02607634735,
+  "val_rmse_100": 90837.4262153004,
+  "test_rmse_rollout": 1862643334.7591307,
+  "test_rmse_rollout_norm": 5817.199061695372,
+  "test_mae": 71305735.40780494,
+  "test_signed_error": 71240532.49899486,
+  "test_rmse_1": 27700.840987922926,
+  "test_rmse_20": 44786.57940584652,
+  "test_rmse_50": 281011.91789441544,
+  "test_rmse_100": 13384737194.05655,
+  "identity": {
+    "data": [
+      "f909027843f4c6e996aa563e7bf6ab8114ad7d20bfbf9a82ba7021d68fc0c0da",
+      "0ba4c7c1a531d6ca5f1cce7579791245b620362b60b5187365c36ca0307aea19"
+    ],
+    "group": "factorial-extension",
+    "spec": {
+      "esn_size": 1000,
+      "dataset": "electricity",
+      "architecture": "ESN",
+      "seed": 1701
+    },
+    "hyper": {
+      "rho": 1.05,
+      "leak": 0.3,
+      "ridge": 0.001
+    },
+    "tuning": false
+  },
+  "elapsed_wall_s": 6.182459399999061,
+  "fit_id": "ccce7d0063b0560e",
+  "files": {
+    "test.npz": "d7cfcf94365e186775189aedf1171c0afb4093b4cf10c38288ee1a0f6737d8d3",
+    "validation.npz": "8f016e39597d8ace58bff20c75f81292d29ce6bf25fb7c37540600830015984c"
+  }
+}

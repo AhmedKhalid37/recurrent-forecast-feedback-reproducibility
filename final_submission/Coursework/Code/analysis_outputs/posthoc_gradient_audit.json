@@ -1,0 +1,33 @@
+{
+  "post_hoc": true,
+  "recurrent_diverged": 0,
+  "recurrent_fits": 540,
+  "recurrent_updates": 129600,
+  "reservoir_fits": 30,
+  "run_statuses": {
+    "ESN": {
+      "fits": 30,
+      "flagged_diverged": 0,
+      "status_ok": 30
+    },
+    "GRU": {
+      "fits": 180,
+      "flagged_diverged": 0,
+      "status_ok": 180
+    },
+    "LSTM": {
+      "fits": 180,
+      "flagged_diverged": 0,
+      "status_ok": 180
+    },
+    "RNN": {
+      "fits": 180,
+      "flagged_diverged": 0,
+      "status_ok": 180
+    }
+  },
+  "strict_thresholds": [
+    1.0,
+    10.0
+  ]
+}

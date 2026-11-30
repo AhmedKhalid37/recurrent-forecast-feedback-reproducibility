@@ -1,0 +1,8 @@
+# Versions explicitly reported in the saved local-run paper/notebook; NOT a complete reproducibility lockfile.
+# Validate that these are still installed on the original Windows machine.
+torch==2.9.1
+scipy==1.18.1
+statsmodels==0.15.0
+# Python 3.12.10 and CUDA 12.8 require separate installation/runtime metadata.
+# For numpy, pandas, matplotlib, ipykernel etc., run scripts/capture_environment_windows.bat
+# in the original environment, then commit the generated pip freeze.

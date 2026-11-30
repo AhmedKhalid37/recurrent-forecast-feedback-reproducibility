@@ -1,0 +1,20 @@
+\begin{tabular}{@{}ll@{}}
+\toprule
+Model & Selected setting \\
+\midrule
+\multicolumn{2}{@{}l}{\textit{Mackey--Glass}} \\
+RNN & Learning rate 0.001 \\
+LSTM & Learning rate 0.01 \\
+GRU & Learning rate 0.01 \\
+ESN & $\rho=0.7$, leak 0.3, ridge 0.0001 \\
+N-HiTS & Width 128, dropout 0.1, learning rate 0.003 \\
+PatchTST & Patch 16, width 32, learning rate 0.01 \\
+\multicolumn{2}{@{}l}{\textit{Electricity}} \\
+RNN & Learning rate 0.0001 \\
+LSTM & Learning rate 0.0001 \\
+GRU & Learning rate 0.01 \\
+ESN & $\rho=1.05$, leak 0.3, ridge 0.001 \\
+N-HiTS & Width 128, dropout 0.1, learning rate 0.003 \\
+PatchTST & Patch 16, width 32, learning rate 0.01 \\
+\bottomrule
+\end{tabular}

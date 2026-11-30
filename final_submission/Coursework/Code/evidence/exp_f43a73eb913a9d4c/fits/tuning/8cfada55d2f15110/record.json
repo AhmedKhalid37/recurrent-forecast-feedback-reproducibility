@@ -1,0 +1,63 @@
+{
+  "dataset": "mg",
+  "architecture": "GRU",
+  "seed": 42,
+  "tbptt": 50,
+  "clip": true,
+  "forcing": "always",
+  "learning_rate": 0.0003,
+  "hidden_size": 36,
+  "trainable_parameters": 4249,
+  "best_epoch": 3,
+  "train_origins": 128,
+  "val_origins": 12,
+  "test_origins": 48,
+  "training_seconds": 0.9600285999999869,
+  "mean_epoch_seconds_excluding_first": 0.31496100000003935,
+  "total_wall_seconds": 1.0554007000000638,
+  "gradient_norm_mean": 1.650391658147176,
+  "gradient_norm_p95": 1.6808494627475739,
+  "clipping_fraction": 1.0,
+  "time_to_train_mse_0_1": null,
+  "optimizer_updates": 6,
+  "diverged": false,
+  "status": "ok",
+  "compute_device": "cuda:0",
+  "gpu_name": "NVIDIA GeForce RTX 5070 Ti",
+  "peak_gpu_memory_mb": 85.12255859375,
+  "val_rmse_rollout": 0.2274726727617242,
+  "val_rmse_rollout_norm": 1.0073171775713725,
+  "val_mae": 0.1963229936435533,
+  "val_signed_error": 0.0015550343449553786,
+  "val_rmse_1": 0.3174544131935002,
+  "val_rmse_20": 0.16209484564216917,
+  "val_rmse_50": 0.2646893227696845,
+  "val_rmse_100": 0.3435856732974548,
+  "identity": {
+    "run_commit": "2f38eb363aeaad616dbf47a9afff0b3677ad76d4",
+    "data": [
+      "f909027843f4c6e996aa563e7bf6ab8114ad7d20bfbf9a82ba7021d68fc0c0da",
+      "0ba4c7c1a531d6ca5f1cce7579791245b620362b60b5187365c36ca0307aea19"
+    ],
+    "config_id": "exp_f43a73eb913a9d4c",
+    "group": "tuning",
+    "spec": {
+      "dataset": "mg",
+      "architecture": "GRU",
+      "seed": 42,
+      "tbptt": 50,
+      "clip": true,
+      "forcing": "always"
+    },
+    "hyper": 0.0003,
+    "tuning": true
+  },
+  "elapsed_wall_s": 1.1850239999998848,
+  "fit_id": "8cfada55d2f15110",
+  "completed_uae": "2026-11-29T14:55:20.079741+04:00",
+  "files": {
+    "history.json": "07bee155171ee105baf29f76e0a162654d1dd20d86a47cffff8e36f1b21a14fb",
+    "validation.npz": "e3e43d4175dfac9890cf611d33c324835034b5c28da5c8f108481e838e453328",
+    "weights.pt": "e7764f853a3617b146b3db947de7903fee3d991082cdfd90165c3a99d1f6805b"
+  }
+}

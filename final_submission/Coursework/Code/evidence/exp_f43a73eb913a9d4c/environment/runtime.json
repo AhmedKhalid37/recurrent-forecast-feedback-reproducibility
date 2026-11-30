@@ -1,0 +1,14 @@
+{
+  "python": "3.12.10",
+  "os": "Windows-11-10.0.26200-SP0",
+  "torch": "2.9.1+cu128",
+  "cuda_runtime": "12.8",
+  "gpu": "NVIDIA GeForce RTX 5070 Ti",
+  "cudnn": 91002,
+  "cudnn_deterministic": true,
+  "cudnn_benchmark": false,
+  "cublas_workspace": ":4096:8",
+  "strict_torch_determinism": true,
+  "n_hits_exception": "warn_only during N-HiTS fits; CUDA linear-interpolation backward lacks a deterministic implementation",
+  "captured_uae": "2026-11-29T14:55:02.374744+04:00"
+}

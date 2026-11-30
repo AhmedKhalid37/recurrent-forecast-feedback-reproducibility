@@ -1,0 +1,2 @@
+Original frozen training commit: 2f38eb363aeaad616dbf47a9afff0b3677ad76d4
+For full independent retraining, use the no-git-required launcher at Research_Bonus/Online_Resource_1/bai301_run/retrain.py with its README. The exact original queue source here uses git metadata and is retained for provenance; do not relabel a newly initialized checkout as the historical commit.

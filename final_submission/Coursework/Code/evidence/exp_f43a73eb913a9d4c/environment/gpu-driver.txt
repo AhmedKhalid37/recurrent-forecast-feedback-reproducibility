@@ -1,0 +1,2 @@
+| NVIDIA-SMI 595.79                 Driver Version: 595.79         CUDA Version: 13.2     |
+|   0  NVIDIA GeForce RTX 5070 Ti   WDDM  |   00000000:01:00.0  On |                  N/A |

@@ -1,0 +1,63 @@
+{
+  "dataset": "electricity",
+  "architecture": "GRU",
+  "seed": 42,
+  "tbptt": 50,
+  "clip": true,
+  "forcing": "always",
+  "learning_rate": 0.01,
+  "hidden_size": 36,
+  "trainable_parameters": 4249,
+  "best_epoch": 1,
+  "train_origins": 128,
+  "val_origins": 12,
+  "test_origins": 38,
+  "training_seconds": 0.9530036000001019,
+  "mean_epoch_seconds_excluding_first": 0.3214514000001145,
+  "total_wall_seconds": 1.0474143000001277,
+  "gradient_norm_mean": 1.175306926170985,
+  "gradient_norm_p95": 1.3805924355983734,
+  "clipping_fraction": 0.8333333333333334,
+  "time_to_train_mse_0_1": null,
+  "optimizer_updates": 6,
+  "diverged": false,
+  "status": "ok",
+  "compute_device": "cuda:0",
+  "gpu_name": "NVIDIA GeForce RTX 5070 Ti",
+  "peak_gpu_memory_mb": 85.12255859375,
+  "val_rmse_rollout": 240976.66082692903,
+  "val_rmse_rollout_norm": 0.752591319601276,
+  "val_mae": 179915.19659499667,
+  "val_signed_error": 136061.87737895077,
+  "val_rmse_1": 241163.14430695176,
+  "val_rmse_20": 236799.23856867422,
+  "val_rmse_50": 244347.0003079779,
+  "val_rmse_100": 243881.8829550355,
+  "identity": {
+    "run_commit": "2f38eb363aeaad616dbf47a9afff0b3677ad76d4",
+    "data": [
+      "f909027843f4c6e996aa563e7bf6ab8114ad7d20bfbf9a82ba7021d68fc0c0da",
+      "0ba4c7c1a531d6ca5f1cce7579791245b620362b60b5187365c36ca0307aea19"
+    ],
+    "config_id": "exp_f43a73eb913a9d4c",
+    "group": "tuning",
+    "spec": {
+      "dataset": "electricity",
+      "architecture": "GRU",
+      "seed": 42,
+      "tbptt": 50,
+      "clip": true,
+      "forcing": "always"
+    },
+    "hyper": 0.01,
+    "tuning": true
+  },
+  "elapsed_wall_s": 1.1654179000001932,
+  "fit_id": "040fea2320de5f92",
+  "completed_uae": "2026-11-29T14:56:31.243087+04:00",
+  "files": {
+    "history.json": "439e584eff281b3825a55fc62f55b4f628cdf55e638801bbde728b0c6014c5c9",
+    "validation.npz": "ce9aefe617d04ea78e90fe09c312ab7225198e5fa5f6912008a72871b052b00f",
+    "weights.pt": "7ebcaf718229e3e7d4dfb671999d64a5ecb2fcc0a0fd0a07141538195232b99d"
+  }
+}

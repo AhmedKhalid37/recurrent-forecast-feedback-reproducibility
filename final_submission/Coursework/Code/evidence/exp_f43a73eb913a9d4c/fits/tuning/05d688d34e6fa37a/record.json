@@ -1,0 +1,63 @@
+{
+  "dataset": "mg",
+  "architecture": "LSTM",
+  "seed": 42,
+  "tbptt": 50,
+  "clip": true,
+  "forcing": "always",
+  "learning_rate": 0.0001,
+  "hidden_size": 31,
+  "trainable_parameters": 4248,
+  "best_epoch": 3,
+  "train_origins": 128,
+  "val_origins": 12,
+  "test_origins": 48,
+  "training_seconds": 0.9638334999999643,
+  "mean_epoch_seconds_excluding_first": 0.3198620000000574,
+  "total_wall_seconds": 1.0584217999999055,
+  "gradient_norm_mean": 0.8520942032337189,
+  "gradient_norm_p95": 0.8575026094913483,
+  "clipping_fraction": 0.0,
+  "time_to_train_mse_0_1": null,
+  "optimizer_updates": 6,
+  "diverged": false,
+  "status": "ok",
+  "compute_device": "cuda:0",
+  "gpu_name": "NVIDIA GeForce RTX 5070 Ti",
+  "peak_gpu_memory_mb": 84.326171875,
+  "val_rmse_rollout": 0.2301232580703128,
+  "val_rmse_rollout_norm": 1.0190547638033522,
+  "val_mae": 0.2027566445228985,
+  "val_signed_error": -0.03821439591398976,
+  "val_rmse_1": 0.2586593704749363,
+  "val_rmse_20": 0.1996956127227116,
+  "val_rmse_50": 0.2258826907578074,
+  "val_rmse_100": 0.30597563964100033,
+  "identity": {
+    "run_commit": "2f38eb363aeaad616dbf47a9afff0b3677ad76d4",
+    "data": [
+      "f909027843f4c6e996aa563e7bf6ab8114ad7d20bfbf9a82ba7021d68fc0c0da",
+      "0ba4c7c1a531d6ca5f1cce7579791245b620362b60b5187365c36ca0307aea19"
+    ],
+    "config_id": "exp_f43a73eb913a9d4c",
+    "group": "tuning",
+    "spec": {
+      "dataset": "mg",
+      "architecture": "LSTM",
+      "seed": 42,
+      "tbptt": 50,
+      "clip": true,
+      "forcing": "always"
+    },
+    "hyper": 0.0001,
+    "tuning": true
+  },
+  "elapsed_wall_s": 1.2343552000002092,
+  "fit_id": "05d688d34e6fa37a",
+  "completed_uae": "2026-11-29T14:55:12.865361+04:00",
+  "files": {
+    "history.json": "e5bc6c55bbe9034337a006a9baf9b3c11904318bb99c5413255a88e12e460ac9",
+    "validation.npz": "fce9ecb0444aa2a060931374253c47803e8772baf7f85975007097b75174f43f",
+    "weights.pt": "189f1eaadd80bee6198859f05221af1d7b641afad4eef9cdba5654732b0eda3d"
+  }
+}

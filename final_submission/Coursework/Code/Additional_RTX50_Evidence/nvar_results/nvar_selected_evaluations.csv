@@ -1,0 +1,3 @@
+dataset,lags,degree,alpha,candidate,validation_NRMSE,fit_and_val_seconds,candidate_model,test_NRMSE,n_test_origins,n_validation_origins,train_only_normalization,test_used_for_selection,seeds,note
+mg,"[0, 1, 2, 4, 8, 16]",3,0.0001,7,0.0034596545838488572,0.5319417000027897,NG-RC inspired polynomial NVAR (independent reimplementation),0.004785386893648005,48,48,True,False,,deterministic ridge baseline: repeated seeds have no statistical meaning
+electricity,"[0, 1, 3, 6, 12, 24]",3,0.01,12,0.4155519137129088,0.42403550000017276,NG-RC inspired polynomial NVAR (independent reimplementation),inf,38,38,True,False,,deterministic ridge baseline: repeated seeds have no statistical meaning

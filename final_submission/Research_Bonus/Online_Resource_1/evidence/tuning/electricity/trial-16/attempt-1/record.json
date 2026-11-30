@@ -1,0 +1,20 @@
+{
+  "task": "electricity",
+  "configuration": {
+    "lr": 0.003,
+    "d_model": 32,
+    "layers": 2,
+    "top_k": 3
+  },
+  "seed": 42,
+  "trial": 16,
+  "status": "ok",
+  "parameters": 320100,
+  "best_epoch": 50,
+  "validation_nrmse": 0.19774857775504526,
+  "epochs": 70,
+  "train_seconds": 181.7513275000092,
+  "peak_gpu_memory_mib": 312.13037109375,
+  "weights_sha256": "70b0675a455e2f5381260b69e3fa327501e06a57b7b82cb9746f335bfdefd007",
+  "wall_seconds": 181.75945440000214
+}

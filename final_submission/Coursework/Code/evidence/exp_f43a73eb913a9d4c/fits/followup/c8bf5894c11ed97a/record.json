@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "dataset": "electricity",
+  "architecture": "N-HiTS",
+  "seed": 1701,
+  "params": {
+    "width": 128,
+    "dropout": 0.1,
+    "lr": 0.003
+  },
+  "best_epoch": 20,
+  "val_rmse_rollout_norm": 0.20713554501192705,
+  "train_origins": 512,
+  "val_origins": 38,
+  "training_seconds": 1.783503100003145,
+  "total_wall_seconds": 1.8503092999999353,
+  "optimizer_updates": 240,
+  "clipping_fraction": 0.0,
+  "mean_epoch_seconds_excluding_first": 0.05937038965529264,
+  "trainable_parameters": 122280,
+  "compute_device": "cuda:0",
+  "gpu_name": "NVIDIA GeForce RTX 5070 Ti",
+  "peak_gpu_memory_mb": 67.802734375,
+  "val_rmse_rollout": 66323.95388507163,
+  "val_mae": 44460.36146057551,
+  "val_signed_error": 5222.251201724326,
+  "val_rmse_1": 48163.698080438844,
+  "val_rmse_20": 52895.164503818145,
+  "val_rmse_50": 55093.45428239175,
+  "val_rmse_100": 62618.589044115055,
+  "test_origins": 38,
+  "test_rmse_rollout": 76611.94590594956,
+  "test_rmse_rollout_norm": 0.23926584951722824,
+  "test_mae": 54064.88726564637,
+  "test_signed_error": 9318.837624081802,
+  "test_rmse_1": 36535.89107846133,
+  "test_rmse_20": 64857.50780670145,
+  "test_rmse_50": 69503.10218296818,
+  "test_rmse_100": 96809.50543787787,
+  "identity": {
+    "run_commit": "2f38eb363aeaad616dbf47a9afff0b3677ad76d4",
+    "data": [
+      "f909027843f4c6e996aa563e7bf6ab8114ad7d20bfbf9a82ba7021d68fc0c0da",
+      "0ba4c7c1a531d6ca5f1cce7579791245b620362b60b5187365c36ca0307aea19"
+    ],
+    "config_id": "exp_f43a73eb913a9d4c",
+    "group": "followup",
+    "spec": {
+      "dataset": "electricity",
+      "architecture": "N-HiTS",
+      "seed": 1701
+    },
+    "hyper": {
+      "width": 128,
+      "dropout": 0.1,
+      "lr": 0.003
+    },
+    "tuning": false
+  },
+  "elapsed_wall_s": 1.8655923000005714,
+  "fit_id": "c8bf5894c11ed97a",
+  "completed_uae": "2026-11-29T18:01:27.873993+04:00",
+  "files": {
+    "history.json": "8546e54bcea4165e9b7255eca3596e771d0603d524a2ec448fe9538a13ce97c2",
+    "test.npz": "77dd84a9da0c8c2955f333fdd1f9d78b8570cb399c5111a24c349a9ead9075d5",
+    "validation.npz": "f53c4cc70f633991a326e008c5e2541aef9a8221a9cdebaabd5867097365fc53",
+    "weights.pt": "2ddc9028a17a2b1997e4aa1c4b0c62e7860ec3895b9132344145c2fda1c0e3df"
+  }
+}

@@ -1,0 +1,122 @@
+diff --git a/pypots/nn/modules/timemixerpp/backbone.py b/pypots/nn/modules/timemixerpp/backbone.py
+index 7368996c640abf5024c3c6eeb5307cb00526ff5a..5e743b1ac76dd2cdb7b26da6b5240f5011f21f9d 100644
+--- a/pypots/nn/modules/timemixerpp/backbone.py
++++ b/pypots/nn/modules/timemixerpp/backbone.py
+@@ -160,4 +160,8 @@ class BackboneTimeMixerPP(nn.Module):
+ 
+             x_enc_sampling = self.down_pool(x_enc_ori)
++            if self.downsampling_method == "conv":
++                # Stride-2 padded convolution rounds up on odd lengths. Eq. (1)
++                # specifies floor-length scales.
++                x_enc_sampling = x_enc_sampling[..., : T // self.downsampling_window ** (i + 1)]
+ 
+             if self.downsampling_method == "conv":
+@@ -211,5 +215,5 @@ class BackboneTimeMixerPP(nn.Module):
+                 coarse_scale_enc_out, coarse_scale_enc_out, coarse_scale_enc_out, None
+             )
+-            x_list[-1] = coarse_scale_enc_out.reshape(B * N, T, D) + x_list[-1]
++            x_list[-1] = coarse_scale_enc_out.reshape(B * N, T, D)
+ 
+         enc_out_list = []
+@@ -234,4 +238,6 @@ class BackboneTimeMixerPP(nn.Module):
+             dec_out_list.append(dec_out)
+ 
++        # Eq. (3) specifies a scale-head ensemble, allowing averaging.
++        dec_out = torch.stack(dec_out_list, dim=0).mean(dim=0)
+         dec_out = self.revin_layers[0](dec_out, mode="denorm") if self.use_norm else dec_out
+         return dec_out
+diff --git a/pypots/nn/modules/timemixerpp/layers.py b/pypots/nn/modules/timemixerpp/layers.py
+index 6ed9d4c6e9e6507ec799537b6cfcef597ae2aac9..5ddbe605ea15cd730ecbf56bf34a9381f3ec4391 100644
+--- a/pypots/nn/modules/timemixerpp/layers.py
++++ b/pypots/nn/modules/timemixerpp/layers.py
+@@ -4,5 +4,4 @@
+ # License: BSD-3-Clause
+ 
+-import numpy as np
+ import torch
+ import torch.nn.functional as F
+@@ -12,16 +11,12 @@ from ..inception import InceptionBlockV1, InceptionTransBlockV1
+ 
+ 
+-def FFT_for_Period(x, k=2):
+-    xf = torch.fft.rfft(x, dim=1)
+-    frequency_list = abs(xf).mean(0).mean(-1)
+-    frequency_list[0] = 0
+-    k = min(k, len(frequency_list))
+-    _, top_list = torch.topk(frequency_list, k)
+-    top_list = top_list.detach().cpu().numpy()
+-    period = x.shape[1] // top_list
+-    index = np.where(period > 0)
+-    top_list = top_list[index]
+-    period = period[period > 0]
+-    return period, abs(xf).mean(-1)[:, top_list], top_list
++def FFT_for_Period(x, full_length, k=2):
++    amplitudes = torch.fft.rfft(x, dim=1).abs().mean(dim=-1)
++    # Select only periodic (nonzero-frequency) components. Eq. (5)
++    # defines p_k as ceil(T / f_k), with T the input sequence length.
++    frequency_indices = torch.topk(amplitudes[:, 1:].mean(dim=0), k).indices + 1
++    indices = frequency_indices.detach().cpu().tolist()
++    periods = [(full_length + f - 1) // f for f in indices]
++    return periods, amplitudes.index_select(1, frequency_indices)
+ 
+ 
+@@ -114,5 +109,5 @@ class MultiScaleSeasonCross(nn.Module):
+         for i in range(len(season_list) - 1):
+             out_low_res = self.cross_conv_season(out_high)
+-            out_low = out_low + out_low_res
++            out_low = out_low + out_low_res[:, :, : out_low.shape[2], :]
+             out_high = out_low
+             if i + 2 <= len(season_list) - 1:
+@@ -138,8 +133,5 @@ class MultiScaleTrendCross(nn.Module):
+             stride=(downsampling_window, 1),
+         )
+-        self.cross_trans_conv_season_restore = nn.Sequential(
+-            nn.GELU(),
+-            InceptionBlockV1(d_ff, d_model, num_kernels=num_kernels),
+-        )
++        self.cross_trans_conv_season_restore = InceptionTransBlockV1(d_ff, d_model, num_kernels=num_kernels)
+ 
+     def forward(self, trend_list):
+@@ -152,7 +144,12 @@ class MultiScaleTrendCross(nn.Module):
+ 
+         for i in range(len(trend_list) - 1):
+-            out_high_res = self.cross_trans_conv_season(out_low, output_size=out_high.size())
+-            out_high_res = self.cross_trans_conv_season_restore(out_high_res)
+-            out_high = out_high + out_high_res
++            # Align the last time-image row after rounding adjacent scale lengths.
++            rows = 2 * out_low.shape[2]
++            target_size = (*out_high.shape[:2], rows, out_high.shape[3])
++            transfer = self.cross_trans_conv_season(out_low, output_size=target_size[-2:])
++            transfer = self.cross_trans_conv_season_restore(F.gelu(transfer), output_size=target_size)
++            if transfer.shape[2] < out_high.shape[2]:
++                transfer = F.pad(transfer, (0, 0, 0, out_high.shape[2] - transfer.shape[2]))
++            out_high = out_high + transfer[:, :, : out_high.shape[2], :]
+             out_low = out_high
+             if i + 2 <= len(trend_list) - 1:
+@@ -181,6 +178,6 @@ class MixerBlock(nn.Module):
+         self.k = top_k
+         self.layer_norm = nn.LayerNorm(d_model)
+-        self.row_attn_2d_trend = RowAttention(d_model, d_ff)
+-        self.col_attn_2d_season = ColAttention(d_model, d_ff)
++        self.row_attn_2d_season = RowAttention(d_model, d_ff)
++        self.col_attn_2d_trend = ColAttention(d_model, d_ff)
+         self.multi_scale_season_conv = MultiScaleSeasonCross(d_model, d_ff, num_kernels, downsampling_window)
+         self.multi_scale_trend_conv = MultiScaleTrendCross(d_model, d_ff, num_kernels, downsampling_window)
+@@ -191,5 +188,5 @@ class MixerBlock(nn.Module):
+             _, T, _ = x.size()
+             length_list.append(T)
+-        period_list, period_weight, _top_list = FFT_for_Period(x_list[-1], self.k)
++        period_list, period_weight = FFT_for_Period(x_list[-1], length_list[0], self.k)
+ 
+         res_list = []
+@@ -229,6 +226,8 @@ class MixerBlock(nn.Module):
+ 
+     def dual_axis_attn(self, out):
+-        trend = self.row_attn_2d_trend(out)
+-        season = self.col_attn_2d_season(out)
++        # Stored axes are cycles then phases. Within-cycle attention
++        # yields seasonality, and same-phase attention across cycles yields trend.
++        season = self.row_attn_2d_season(out)
++        trend = self.col_attn_2d_trend(out)
+         return season, trend
+ 

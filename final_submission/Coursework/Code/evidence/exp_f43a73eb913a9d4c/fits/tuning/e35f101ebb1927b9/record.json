@@ -1,0 +1,63 @@
+{
+  "dataset": "mg",
+  "architecture": "RNN",
+  "seed": 42,
+  "tbptt": 50,
+  "clip": true,
+  "forcing": "always",
+  "learning_rate": 0.0003,
+  "hidden_size": 64,
+  "trainable_parameters": 4353,
+  "best_epoch": 3,
+  "train_origins": 128,
+  "val_origins": 12,
+  "test_origins": 48,
+  "training_seconds": 0.9412705999998252,
+  "mean_epoch_seconds_excluding_first": 0.3159840499999973,
+  "total_wall_seconds": 1.0345407999998315,
+  "gradient_norm_mean": 2.1205397844314575,
+  "gradient_norm_p95": 2.141189694404602,
+  "clipping_fraction": 1.0,
+  "time_to_train_mse_0_1": null,
+  "optimizer_updates": 6,
+  "diverged": false,
+  "status": "ok",
+  "compute_device": "cuda:0",
+  "gpu_name": "NVIDIA GeForce RTX 5070 Ti",
+  "peak_gpu_memory_mb": 86.60888671875,
+  "val_rmse_rollout": 0.22772697560702493,
+  "val_rmse_rollout_norm": 1.0084433067950136,
+  "val_mae": 0.19996252684810809,
+  "val_signed_error": -0.02718503923088046,
+  "val_rmse_1": 0.24691444652861988,
+  "val_rmse_20": 0.1883289329478785,
+  "val_rmse_50": 0.23752589059998963,
+  "val_rmse_100": 0.3172340027050761,
+  "identity": {
+    "run_commit": "2f38eb363aeaad616dbf47a9afff0b3677ad76d4",
+    "data": [
+      "f909027843f4c6e996aa563e7bf6ab8114ad7d20bfbf9a82ba7021d68fc0c0da",
+      "0ba4c7c1a531d6ca5f1cce7579791245b620362b60b5187365c36ca0307aea19"
+    ],
+    "config_id": "exp_f43a73eb913a9d4c",
+    "group": "tuning",
+    "spec": {
+      "dataset": "mg",
+      "architecture": "RNN",
+      "seed": 42,
+      "tbptt": 50,
+      "clip": true,
+      "forcing": "always"
+    },
+    "hyper": 0.0003,
+    "tuning": true
+  },
+  "elapsed_wall_s": 1.1587251000000833,
+  "fit_id": "e35f101ebb1927b9",
+  "completed_uae": "2026-11-29T14:55:08.231686+04:00",
+  "files": {
+    "history.json": "5554bfdb5a5ffefe5fdd73f9a7535db7afaa3f625fdf049b583792d0fdfada39",
+    "validation.npz": "b9bac1146d4ae7d465ee6a5d047d017d29589ca02e9dd9f128ae2ff7f072c48e",
+    "weights.pt": "1a6b98444191d83a5b9d67a9316ae00730c16f7499aa0b0c99669853cc464ee5"
+  }
+}

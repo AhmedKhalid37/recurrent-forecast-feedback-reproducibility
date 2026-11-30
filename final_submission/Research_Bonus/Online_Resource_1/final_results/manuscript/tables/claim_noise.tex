@@ -1,0 +1,83 @@
+\begingroup\scriptsize\setlength{\tabcolsep}{2pt}
+\begin{longtable}{@{}p{.20\linewidth}llrrl@{}}
+\caption{Detection ledger for the existing factorial, exclusions and follow-up analyses and the new baseline comparisons. W denotes inconclusive at five seeds (not evidence of equality).}\label{tab:claimnoise}\\
+\toprule
+Claim & Method & Estimate & 95\% interval & Adj. \(p/q\) & Decision \\
+\midrule
+\endfirsthead
+\toprule
+Claim & Method & Estimate & 95\% interval & Adj. \(p/q\) & Decision \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\multicolumn{6}{@{}l}{\textit{Mackey--Glass}}\\
+Architecture & OLS & \(F_{2,212}=5.655\) & -- & 0.021588 & Detected \\
+Architecture & HC3 & \(F_{2,212}=5.252\) & -- & 0.031686 & Detected \\
+Gradient span & OLS & \(F_{2,212}=0.379\) & -- & 0.78266 & W \\
+Gradient span & HC3 & \(F_{2,212}=0.341\) & -- & 0.81283 & W \\
+Clipping & OLS & \(F_{1,212}=4.059\) & -- & 0.180749 & W \\
+Clipping & HC3 & \(F_{1,212}=3.187\) & -- & 0.302543 & W \\
+Training feedback & OLS & \(F_{2,212}=19.514\) & -- & \(<10^{-6}\) & Detected \\
+Training feedback & HC3 & \(F_{2,212}=15.830\) & -- & 0.000006 & Detected \\
+Full interaction & OLS & \(F_{4,212}=6.767\) & -- & 0.000306 & Detected \\
+Full interaction & HC3 & \(F_{4,212}=4.049\) & -- & 0.027859 & Detected \\
+Omit RNN & OLS & \(F_{2,140}=9.841\) & -- & 0.001504 & Detected \\
+Omit RNN & HC3 & \(F_{2,140}=7.215\) & -- & 0.007813 & Detected \\
+Omit LSTM & OLS & \(F_{2,140}=0.038\) & -- & 0.962724 & W \\
+Omit LSTM & HC3 & \(F_{2,140}=0.032\) & -- & 0.968735 & W \\
+Omit GRU & OLS & \(F_{2,140}=9.239\) & -- & 0.002553 & Detected \\
+Omit GRU & HC3 & \(F_{2,140}=6.522\) & -- & 0.023484 & Detected \\
+GRU -- ESN & Orig. paired t & 0.4389 & [0.2818, 0.5961] & 0.001489 & Detected \\
+LSTM -- ESN & Orig. paired t & 0.5929 & [0.5030, 0.6827] & 0.000104 & Detected \\
+N-HiTS -- ESN & Orig. paired t & 0.1194 & [0.1148, 0.1241] & 0.000001 & Detected \\
+PatchTST -- ESN & Orig. paired t & 0.1054 & [0.0938, 0.1170] & 0.000045 & Detected \\
+RNN -- ESN & Orig. paired t & 0.5437 & [0.5170, 0.5704] & 0.000002 & Detected \\
+N-BEATS -- RNN & New paired t & -0.5234 & [-0.5483, -0.4986] & 0.000003 & Detected \\
+N-BEATS -- RNN & New Welch t & -0.5234 & [-0.5485, -0.4984] & 0.000003 & Detected \\
+N-BEATS -- LSTM & New paired t & -0.5726 & [-0.6627, -0.4826] & 0.000121 & Detected \\
+N-BEATS -- LSTM & New Welch t & -0.5726 & [-0.6618, -0.4835] & 0.000116 & Detected \\
+N-BEATS -- GRU & New paired t & -0.4187 & [-0.5762, -0.2613] & 0.001794 & Detected \\
+N-BEATS -- GRU & New Welch t & -0.4187 & [-0.5773, -0.2602] & 0.00184 & Detected \\
+N-BEATS -- ESN & New paired t & 0.0202 & [0.0174, 0.0230] & 0.000107 & Detected \\
+N-BEATS -- ESN & New Welch t & 0.0202 & [0.0174, 0.0231] & 0.000016 & Detected \\
+N-BEATS -- N-HiTS & New paired t & -0.0992 & [-0.1051, -0.0933] & 0.000006 & Detected \\
+N-BEATS -- N-HiTS & New Welch t & -0.0992 & [-0.1053, -0.0932] & 0.000003 & Detected \\
+N-BEATS -- PatchTST & New paired t & -0.0852 & [-0.0949, -0.0755] & 0.000066 & Detected \\
+N-BEATS -- PatchTST & New Welch t & -0.0852 & [-0.0959, -0.0745] & 0.000062 & Detected \\
+\multicolumn{6}{@{}l}{\textit{Electricity}}\\
+Architecture & OLS & \(F_{2,212}=622.368\) & -- & \(<10^{-6}\) & Detected \\
+Architecture & HC3 & \(F_{2,212}=876.204\) & -- & \(<10^{-6}\) & Detected \\
+Gradient span & OLS & \(F_{2,212}=3.596\) & -- & 0.077677 & W \\
+Gradient span & HC3 & \(F_{2,212}=3.582\) & -- & 0.07833 & W \\
+Clipping & OLS & \(F_{1,212}=0.112\) & -- & 0.787974 & W \\
+Clipping & HC3 & \(F_{1,212}=0.088\) & -- & 0.818736 & W \\
+Training feedback & OLS & \(F_{2,212}=52.701\) & -- & \(<10^{-6}\) & Detected \\
+Training feedback & HC3 & \(F_{2,212}=42.522\) & -- & \(<10^{-6}\) & Detected \\
+Full interaction & OLS & \(F_{4,212}=30.343\) & -- & \(<10^{-6}\) & Detected \\
+Full interaction & HC3 & \(F_{4,212}=27.609\) & -- & \(<10^{-6}\) & Detected \\
+Omit RNN & OLS & \(F_{2,140}=52.554\) & -- & \(<10^{-6}\) & Detected \\
+Omit RNN & HC3 & \(F_{2,140}=50.506\) & -- & \(<10^{-6}\) & Detected \\
+Omit LSTM & OLS & \(F_{2,140}=23.714\) & -- & \(<10^{-6}\) & Detected \\
+Omit LSTM & HC3 & \(F_{2,140}=21.663\) & -- & \(<10^{-6}\) & Detected \\
+Omit GRU & OLS & \(F_{2,140}=8.259\) & -- & 0.002034 & Detected \\
+Omit GRU & HC3 & \(F_{2,140}=4.031\) & -- & 0.059586 & W \\
+ESN -- GRU & Orig. paired t & 0.2375 & [-0.2502, 0.7252] & 0.247757 & W \\
+LSTM -- GRU & Orig. paired t & 0.7176 & [0.6629, 0.7723] & 0.000017 & Detected \\
+N-HiTS -- GRU & Orig. paired t & -0.1064 & [-0.1720, -0.0408] & 0.021577 & Detected \\
+PatchTST -- GRU & Orig. paired t & -0.1215 & [-0.1878, -0.0552] & 0.021084 & Detected \\
+RNN -- GRU & Orig. paired t & 0.2796 & [0.2037, 0.3556] & 0.002066 & Detected \\
+TimeMixer++ -- RNN & New paired t & -0.3643 & [-0.4126, -0.3159] & 0.000154 & Detected \\
+TimeMixer++ -- RNN & New Welch t & -0.3643 & [-0.3937, -0.3348] & \(<10^{-6}\) & Detected \\
+TimeMixer++ -- LSTM & New paired t & -0.8023 & [-0.8411, -0.7634] & 0.000003 & Detected \\
+TimeMixer++ -- LSTM & New Welch t & -0.8023 & [-0.8280, -0.7765] & \(<10^{-6}\) & Detected \\
+TimeMixer++ -- GRU & New paired t & -0.0846 & [-0.1482, -0.0211] & 0.062565 & W \\
+TimeMixer++ -- GRU & New Welch t & -0.0846 & [-0.1439, -0.0254] & 0.047487 & Detected \\
+TimeMixer++ -- ESN & New paired t & -0.3221 & [-0.8423, 0.1981] & 0.160668 & W \\
+TimeMixer++ -- ESN & New Welch t & -0.3221 & [-0.8251, 0.1808] & 0.151412 & W \\
+TimeMixer++ -- N-HiTS & New paired t & 0.0218 & [-0.0033, 0.0468] & 0.14712 & W \\
+TimeMixer++ -- N-HiTS & New Welch t & 0.0218 & [-0.0034, 0.0469] & 0.151412 & W \\
+TimeMixer++ -- PatchTST & New paired t & 0.0369 & [0.0220, 0.0517] & 0.009238 & Detected \\
+TimeMixer++ -- PatchTST & New Welch t & 0.0369 & [0.0115, 0.0622] & 0.047487 & Detected \\
+\end{longtable}
+\endgroup

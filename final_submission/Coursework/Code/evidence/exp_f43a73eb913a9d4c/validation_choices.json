@@ -1,0 +1,92 @@
+{
+  "recipes": {
+    "mg": {
+      "RNN": {
+        "recipe": {
+          "tbptt": "full",
+          "clip": true,
+          "forcing": "never"
+        },
+        "validation_mean": 0.5484329814947565
+      },
+      "LSTM": {
+        "recipe": {
+          "tbptt": "full",
+          "clip": true,
+          "forcing": "never"
+        },
+        "validation_mean": 0.5201899447378754
+      },
+      "GRU": {
+        "recipe": {
+          "tbptt": "full",
+          "clip": true,
+          "forcing": "scheduled"
+        },
+        "validation_mean": 0.5020383391601856
+      },
+      "ESN": {
+        "recipe": {
+          "esn_size": 1000
+        },
+        "validation_mean": 0.014054224304188798
+      },
+      "reference": "ESN"
+    },
+    "electricity": {
+      "RNN": {
+        "recipe": {
+          "tbptt": "full",
+          "clip": true,
+          "forcing": "never"
+        },
+        "validation_mean": 0.4810964550143026
+      },
+      "LSTM": {
+        "recipe": {
+          "tbptt": "full",
+          "clip": false,
+          "forcing": "never"
+        },
+        "validation_mean": 0.898902550499526
+      },
+      "GRU": {
+        "recipe": {
+          "tbptt": "full",
+          "clip": false,
+          "forcing": "always"
+        },
+        "validation_mean": 0.308894494811783
+      },
+      "ESN": {
+        "recipe": {
+          "esn_size": 500
+        },
+        "validation_mean": 0.773100010125261
+      },
+      "reference": "GRU"
+    }
+  },
+  "tuning": {
+    "mg": {
+      "RNN": 0.001,
+      "LSTM": 0.01,
+      "GRU": 0.01,
+      "ESN": {
+        "rho": 0.7,
+        "leak": 0.3,
+        "ridge": 0.0001
+      }
+    },
+    "electricity": {
+      "RNN": 0.0001,
+      "LSTM": 0.0001,
+      "GRU": 0.01,
+      "ESN": {
+        "rho": 1.05,
+        "leak": 0.3,
+        "ridge": 0.001
+      }
+    }
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "dataset": "mg",
+  "architecture": "RNN",
+  "seed": 42,
+  "tbptt": 50,
+  "clip": true,
+  "forcing": "always",
+  "learning_rate": 0.003,
+  "hidden_size": 64,
+  "trainable_parameters": 4353,
+  "best_epoch": 1,
+  "train_origins": 128,
+  "val_origins": 12,
+  "test_origins": 48,
+  "training_seconds": 0.9303527999995822,
+  "mean_epoch_seconds_excluding_first": 0.31269769999971686,
+  "total_wall_seconds": 1.034853699999985,
+  "gradient_norm_mean": 1.8899798393249512,
+  "gradient_norm_p95": 2.130226254463196,
+  "clipping_fraction": 1.0,
+  "time_to_train_mse_0_1": null,
+  "optimizer_updates": 6,
+  "diverged": false,
+  "status": "ok",
+  "compute_device": "cuda:0",
+  "gpu_name": "NVIDIA GeForce RTX 5070 Ti",
+  "peak_gpu_memory_mb": 86.60888671875,
+  "val_rmse_rollout": 0.2243495185339798,
+  "val_rmse_rollout_norm": 0.9934869145177221,
+  "val_mae": 0.19309376204817447,
+  "val_signed_error": 0.00790088918734081,
+  "val_rmse_1": 0.22762983438240178,
+  "val_rmse_20": 0.15268329121011306,
+  "val_rmse_50": 0.27521962447479603,
+  "val_rmse_100": 0.353830535419176,
+  "identity": {
+    "run_commit": "2f38eb363aeaad616dbf47a9afff0b3677ad76d4",
+    "data": [
+      "f909027843f4c6e996aa563e7bf6ab8114ad7d20bfbf9a82ba7021d68fc0c0da",
+      "0ba4c7c1a531d6ca5f1cce7579791245b620362b60b5187365c36ca0307aea19"
+    ],
+    "config_id": "exp_f43a73eb913a9d4c",
+    "group": "tuning",
+    "spec": {
+      "dataset": "mg",
+      "architecture": "RNN",
+      "seed": 42,
+      "tbptt": 50,
+      "clip": true,
+      "forcing": "always"
+    },
+    "hyper": 0.003,
+    "tuning": true
+  },
+  "elapsed_wall_s": 1.136309699999856,
+  "fit_id": "a484694067c27581",
+  "completed_uae": "2026-11-29T14:55:10.525649+04:00",
+  "files": {
+    "history.json": "c3d5ba1dcee6748adc155f43e905e9da8d6c92c684ac7cbf64ff3af9f469ecdc",
+    "validation.npz": "1d3a830fa267bc44a273a5919d19981da49fffb7e6fd94025e71b429eae8de71",
+    "weights.pt": "7e671558aa66a57bc98f44da203e06a471570b88359812649d5d8bcc65273ac2"
+  }
+}

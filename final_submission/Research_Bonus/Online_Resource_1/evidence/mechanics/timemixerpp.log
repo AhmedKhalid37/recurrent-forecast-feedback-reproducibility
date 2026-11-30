@@ -1,0 +1,15 @@
+warning: in the working copy of 'pypots/nn/modules/timemixerpp/backbone.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'pypots/nn/modules/timemixerpp/layers.py', LF will be replaced by CRLF the next time Git touches it
+{
+  "overfit_initial_mse": 0.4941348135471344,
+  "overfit_final_mse": 0.0001922611118061468,
+  "checks": [
+    "100/100 one-channel shapes for all eight architectures",
+    "alignment",
+    "independent inference",
+    "upstream-forward equality",
+    "scale-head order",
+    "optional RevIN",
+    "small-batch overfit"
+  ]
+}

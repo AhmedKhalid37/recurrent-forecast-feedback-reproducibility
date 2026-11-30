@@ -1,0 +1,30 @@
+[
+  {
+    "epoch": 1,
+    "train_epoch_seconds": 0.02679560000069614,
+    "mean_train_loss": 0.7939326167106628,
+    "grad_norms_preclip": [
+      1.994565725326538,
+      1.5564991235733032
+    ]
+  },
+  {
+    "epoch": 2,
+    "train_epoch_seconds": 0.025889999998980784,
+    "mean_train_loss": 0.2876068949699402,
+    "grad_norms_preclip": [
+      1.1659611463546753,
+      0.6466865539550781
+    ]
+  },
+  {
+    "epoch": 3,
+    "train_epoch_seconds": 0.02409299999999348,
+    "mean_train_loss": 0.18668412417173386,
+    "grad_norms_preclip": [
+      0.7738125324249268,
+      1.0279172658920288
+    ],
+    "val_rmse_rollout_norm": 0.2553478876208399
+  }
+]

@@ -1,0 +1,20 @@
+{
+  "task": "mg",
+  "configuration": {
+    "variant": "interpretable",
+    "size": "official",
+    "lr": 0.001,
+    "loss": "mse"
+  },
+  "seed": 42,
+  "trial": 17,
+  "status": "ok",
+  "parameters": 13430478,
+  "best_epoch": 90,
+  "validation_nrmse": 0.025807055426001136,
+  "epochs": 100,
+  "train_seconds": 17.893475300006685,
+  "peak_gpu_memory_mib": 321.32421875,
+  "weights_sha256": "841bf08adbc4d32d2df1be77392a07c5029c2494719fecef379f978e9d47e108",
+  "wall_seconds": 18.084840800001984
+}

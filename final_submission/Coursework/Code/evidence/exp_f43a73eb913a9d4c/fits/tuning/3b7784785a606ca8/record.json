@@ -1,0 +1,63 @@
+{
+  "dataset": "electricity",
+  "architecture": "GRU",
+  "seed": 42,
+  "tbptt": 50,
+  "clip": true,
+  "forcing": "always",
+  "learning_rate": 0.003,
+  "hidden_size": 36,
+  "trainable_parameters": 4249,
+  "best_epoch": 1,
+  "train_origins": 128,
+  "val_origins": 12,
+  "test_origins": 38,
+  "training_seconds": 0.9362998000001426,
+  "mean_epoch_seconds_excluding_first": 0.3140765000000556,
+  "total_wall_seconds": 1.0235009999996691,
+  "gradient_norm_mean": 1.3217135071754456,
+  "gradient_norm_p95": 1.4393408298492432,
+  "clipping_fraction": 1.0,
+  "time_to_train_mse_0_1": null,
+  "optimizer_updates": 6,
+  "diverged": false,
+  "status": "ok",
+  "compute_device": "cuda:0",
+  "gpu_name": "NVIDIA GeForce RTX 5070 Ti",
+  "peak_gpu_memory_mb": 85.12255859375,
+  "val_rmse_rollout": 242172.9105359558,
+  "val_rmse_rollout_norm": 0.7563273127219363,
+  "val_mae": 180375.92138932162,
+  "val_signed_error": 137756.7158023154,
+  "val_rmse_1": 266205.61224923574,
+  "val_rmse_20": 237470.0032125067,
+  "val_rmse_50": 245040.6779276754,
+  "val_rmse_100": 244527.1424019055,
+  "identity": {
+    "run_commit": "2f38eb363aeaad616dbf47a9afff0b3677ad76d4",
+    "data": [
+      "f909027843f4c6e996aa563e7bf6ab8114ad7d20bfbf9a82ba7021d68fc0c0da",
+      "0ba4c7c1a531d6ca5f1cce7579791245b620362b60b5187365c36ca0307aea19"
+    ],
+    "config_id": "exp_f43a73eb913a9d4c",
+    "group": "tuning",
+    "spec": {
+      "dataset": "electricity",
+      "architecture": "GRU",
+      "seed": 42,
+      "tbptt": 50,
+      "clip": true,
+      "forcing": "always"
+    },
+    "hyper": 0.003,
+    "tuning": true
+  },
+  "elapsed_wall_s": 1.137572000000091,
+  "fit_id": "3b7784785a606ca8",
+  "completed_uae": "2026-11-29T14:56:30.056302+04:00",
+  "files": {
+    "history.json": "1cba77ce6423f1d4aab7726b12596b75c857cdfde606051c6589c686389837b4",
+    "validation.npz": "fce967d543f75f84f99320211b86ebaa1b1229325565e930303de5599fabf6f5",
+    "weights.pt": "8a1b1aaf2896a762d7aa343ac0fe45a50d7aca594bd918c217fa0388d6bfb2db"
+  }
+}

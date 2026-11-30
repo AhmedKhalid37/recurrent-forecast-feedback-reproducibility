@@ -1,0 +1,9 @@
+{
+  "cpu": "Intel Core i5-14600K",
+  "ram_gib": 64,
+  "gpu": "NVIDIA GeForce RTX 5070 Ti",
+  "driver": "595.79",
+  "cpu_and_ram_source": "Current Windows CIM on the run host",
+  "gpu_and_driver_source": "Current nvidia-smi matched locked runtime.json and gpu-driver.txt",
+  "checked_at": "2026-11-29T21:09:12.5469683+04:00"
+}

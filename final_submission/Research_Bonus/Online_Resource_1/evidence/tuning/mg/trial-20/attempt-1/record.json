@@ -1,0 +1,14 @@
+{
+  "task": "mg",
+  "configuration": {
+    "variant": "interpretable",
+    "size": "smaller",
+    "lr": 0.0001,
+    "loss": "mae"
+  },
+  "seed": 42,
+  "trial": 20,
+  "status": "failed",
+  "error": "Traceback (most recent call last):\n  File \"run.py\", line 102, in fit\n    torch.cuda.reset_peak_memory_stats(DEVICE)\n  File \"memory.py\", line 376, in reset_peak_memory_stats\n    return torch._C._cuda_resetPeakMemoryStats(device)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: Invalid device argument \n",
+  "wall_seconds": 0.000364200008334592
+}

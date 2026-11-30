@@ -1,0 +1,63 @@
+{
+  "dataset": "electricity",
+  "architecture": "LSTM",
+  "seed": 42,
+  "tbptt": 50,
+  "clip": true,
+  "forcing": "always",
+  "learning_rate": 0.0001,
+  "hidden_size": 31,
+  "trainable_parameters": 4248,
+  "best_epoch": 1,
+  "train_origins": 128,
+  "val_origins": 12,
+  "test_origins": 38,
+  "training_seconds": 1.0462319000002935,
+  "mean_epoch_seconds_excluding_first": 0.3497509999999693,
+  "total_wall_seconds": 1.1473096999998234,
+  "gradient_norm_mean": 0.7704709271589915,
+  "gradient_norm_p95": 0.8962295949459076,
+  "clipping_fraction": 0.0,
+  "time_to_train_mse_0_1": null,
+  "optimizer_updates": 6,
+  "diverged": false,
+  "status": "ok",
+  "compute_device": "cuda:0",
+  "gpu_name": "NVIDIA GeForce RTX 5070 Ti",
+  "peak_gpu_memory_mb": 84.326171875,
+  "val_rmse_rollout": 216044.08738071634,
+  "val_rmse_rollout_norm": 0.6747246984664708,
+  "val_mae": 176235.35366919957,
+  "val_signed_error": 84081.60362528393,
+  "val_rmse_1": 227607.32315404448,
+  "val_rmse_20": 213331.40765792463,
+  "val_rmse_50": 219277.1933261117,
+  "val_rmse_100": 221110.02310058294,
+  "identity": {
+    "run_commit": "2f38eb363aeaad616dbf47a9afff0b3677ad76d4",
+    "data": [
+      "f909027843f4c6e996aa563e7bf6ab8114ad7d20bfbf9a82ba7021d68fc0c0da",
+      "0ba4c7c1a531d6ca5f1cce7579791245b620362b60b5187365c36ca0307aea19"
+    ],
+    "config_id": "exp_f43a73eb913a9d4c",
+    "group": "tuning",
+    "spec": {
+      "dataset": "electricity",
+      "architecture": "LSTM",
+      "seed": 42,
+      "tbptt": 50,
+      "clip": true,
+      "forcing": "always"
+    },
+    "hyper": 0.0001,
+    "tuning": true
+  },
+  "elapsed_wall_s": 1.2684128000000783,
+  "fit_id": "094c186e4e6b058c",
+  "completed_uae": "2026-11-29T14:56:20.227622+04:00",
+  "files": {
+    "history.json": "881fd940cea84f12da31372bd13e3991ed465c30007467057c871cd366b07d07",
+    "validation.npz": "cefcd5987cf1e850f028c9383b9d98f861843fe97de9e5f18dcc32eb41e65fe0",
+    "weights.pt": "55eca47a4d7e05d905ee6359d9e938da349637382221f022caa7c2e5056918c8"
+  }
+}

@@ -1,0 +1,16 @@
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Omitted & df & OLS $F$ & OLS $q$ & HC3 $F$ & HC3 $q$ \\
+\midrule
+\multicolumn{6}{@{}l}{\textit{Mackey--Glass}} \\
+None & 4, 212 & 6.767 & \(3.06\times10^{-4}\) & 4.049 & 0.0279 \\
+RNN & 2, 140 & 9.841 & 0.0015 & 7.215 & 0.00781 \\
+LSTM & 2, 140 & 0.038 & 0.963 & 0.032 & 0.969 \\
+GRU & 2, 140 & 9.239 & 0.00255 & 6.522 & 0.0235 \\
+\multicolumn{6}{@{}l}{\textit{Electricity}} \\
+None & 4, 212 & 30.343 & \(4.59\times10^{-19}\) & 27.609 & \(1.48\times10^{-17}\) \\
+RNN & 2, 140 & 52.554 & \(4.71\times10^{-17}\) & 50.506 & \(1.53\times10^{-16}\) \\
+LSTM & 2, 140 & 23.714 & \(6.75\times10^{-9}\) & 21.663 & \(3.18\times10^{-8}\) \\
+GRU & 2, 140 & 8.259 & 0.00203 & 4.031 & 0.0596 \\
+\bottomrule
+\end{tabular}

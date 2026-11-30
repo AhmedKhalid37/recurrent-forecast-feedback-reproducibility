@@ -1,0 +1,2 @@
+# Recorded RTX environment; install only for the optional polynomial rerun.
+scikit-learn==1.9.1

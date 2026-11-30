@@ -1,0 +1,26 @@
+{
+  "model": "amazon/chronos-2",
+  "revision": "29ec3766d36d6f73f0696f85560a422f50e8498c",
+  "python": "3.12.10",
+  "torch": "2.8.0+cu128",
+  "cuda": "12.8",
+  "gpu": "NVIDIA GeForce RTX 5070 Ti",
+  "capability": [
+    12,
+    0
+  ],
+  "chronos": "2.3.2",
+  "transformers": "5.24.1",
+  "tf32": false,
+  "dtype": "float32",
+  "cross_learning": false,
+  "point_forecast": "official mean",
+  "context": 100,
+  "horizon": 100,
+  "input_sha256": {
+    "mg": "f909027843f4c6e996aa563e7bf6ab8114ad7d20bfbf9a82ba7021d68fc0c0da",
+    "electricity": "0ba4c7c1a531d6ca5f1cce7579791245b620362b60b5187365c36ca0307aea19"
+  },
+  "pretraining_overlap": "unknown",
+  "test_period": "previously inspected"
+}

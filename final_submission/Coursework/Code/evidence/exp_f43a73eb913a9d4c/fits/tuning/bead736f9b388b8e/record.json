@@ -1,0 +1,63 @@
+{
+  "dataset": "electricity",
+  "architecture": "LSTM",
+  "seed": 42,
+  "tbptt": 50,
+  "clip": true,
+  "forcing": "always",
+  "learning_rate": 0.01,
+  "hidden_size": 31,
+  "trainable_parameters": 4248,
+  "best_epoch": 1,
+  "train_origins": 128,
+  "val_origins": 12,
+  "test_origins": 38,
+  "training_seconds": 1.020483200000399,
+  "mean_epoch_seconds_excluding_first": 0.3413538500001323,
+  "total_wall_seconds": 1.1160490000002028,
+  "gradient_norm_mean": 0.6962038576602936,
+  "gradient_norm_p95": 0.7619392275810242,
+  "clipping_fraction": 0.0,
+  "time_to_train_mse_0_1": null,
+  "optimizer_updates": 6,
+  "diverged": false,
+  "status": "ok",
+  "compute_device": "cuda:0",
+  "gpu_name": "NVIDIA GeForce RTX 5070 Ti",
+  "peak_gpu_memory_mb": 84.326171875,
+  "val_rmse_rollout": 230598.1960445671,
+  "val_rmse_rollout_norm": 0.7201784606995467,
+  "val_mae": 178157.64305253126,
+  "val_signed_error": 116844.97485454376,
+  "val_rmse_1": 223119.23536972623,
+  "val_rmse_20": 227070.12368286058,
+  "val_rmse_50": 234109.37730561252,
+  "val_rmse_100": 234433.90454749198,
+  "identity": {
+    "run_commit": "2f38eb363aeaad616dbf47a9afff0b3677ad76d4",
+    "data": [
+      "f909027843f4c6e996aa563e7bf6ab8114ad7d20bfbf9a82ba7021d68fc0c0da",
+      "0ba4c7c1a531d6ca5f1cce7579791245b620362b60b5187365c36ca0307aea19"
+    ],
+    "config_id": "exp_f43a73eb913a9d4c",
+    "group": "tuning",
+    "spec": {
+      "dataset": "electricity",
+      "architecture": "LSTM",
+      "seed": 42,
+      "tbptt": 50,
+      "clip": true,
+      "forcing": "always"
+    },
+    "hyper": 0.01,
+    "tuning": true
+  },
+  "elapsed_wall_s": 1.2388349000002563,
+  "fit_id": "bead736f9b388b8e",
+  "completed_uae": "2026-11-29T14:56:25.319140+04:00",
+  "files": {
+    "history.json": "5c5c1956035dd02f737b665b895c8a65dc70b85e34fdd5daf689dcda94e71944",
+    "validation.npz": "fc85f90af6a893d5cc8ab77aa62c341f99acca51f60531e547ec87e4fb63452a",
+    "weights.pt": "aa0c9f9f13af623643c8b64c182fa14ecfba9af8bbd63fde8d5a01b6abce0039"
+  }
+}

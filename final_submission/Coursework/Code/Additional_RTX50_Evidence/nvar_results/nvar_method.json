@@ -1,0 +1,9 @@
+{
+  "paper": "Gauthier et al. (2021) NG-RC",
+  "reference": "https://doi.org/10.1038/s41467-021-25801-2",
+  "implementation": "independent simplified polynomial NVAR, not exact published hyperparameters",
+  "task_source": "exp_f43a73eb913a9d4c",
+  "selection": "validation-only, 20 per dataset",
+  "posthoc_test": true,
+  "seeds": "not applicable: closed-form deterministic baseline"
+}
