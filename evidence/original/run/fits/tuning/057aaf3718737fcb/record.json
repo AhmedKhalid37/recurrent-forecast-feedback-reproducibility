@@ -1,0 +1,54 @@
+{
+  "status": "ok",
+  "dataset": "electricity",
+  "architecture": "N-HiTS",
+  "seed": 42,
+  "params": {
+    "width": 64,
+    "dropout": 0.0,
+    "lr": 0.01
+  },
+  "best_epoch": 3,
+  "val_rmse_rollout_norm": 0.4256109299367787,
+  "train_origins": 128,
+  "val_origins": 12,
+  "training_seconds": 0.04215940000176488,
+  "total_wall_seconds": 0.04873589999988326,
+  "optimizer_updates": 6,
+  "clipping_fraction": 0.0,
+  "mean_epoch_seconds_excluding_first": 0.01703105000069627,
+  "trainable_parameters": 49064,
+  "compute_device": "cuda:0",
+  "gpu_name": "NVIDIA GeForce RTX 5070 Ti",
+  "peak_gpu_memory_mb": 66.1376953125,
+  "val_rmse_rollout": 136278.87810604385,
+  "val_mae": 112844.98079965044,
+  "val_signed_error": 92329.64233766498,
+  "val_rmse_1": 129597.79069878718,
+  "val_rmse_20": 163832.18090558166,
+  "val_rmse_50": 173911.03428109037,
+  "val_rmse_100": 146413.81282415672,
+  "identity": {
+    "data": [
+      "f909027843f4c6e996aa563e7bf6ab8114ad7d20bfbf9a82ba7021d68fc0c0da",
+      "0ba4c7c1a531d6ca5f1cce7579791245b620362b60b5187365c36ca0307aea19"
+    ],
+    "group": "tuning",
+    "spec": {
+      "dataset": "electricity",
+      "architecture": "N-HiTS",
+      "seed": 42
+    },
+    "hyper": {
+      "width": 64,
+      "dropout": 0.0,
+      "lr": 0.01
+    },
+    "tuning": true
+  },
+  "elapsed_wall_s": 0.0574635999983002,
+  "fit_id": "057aaf3718737fcb",
+  "files": {
+    "validation.npz": "5cd77ad629bd4361c657462d1b27d8d5962ef19c07a4edcc668a249e153a1927"
+  }
+}

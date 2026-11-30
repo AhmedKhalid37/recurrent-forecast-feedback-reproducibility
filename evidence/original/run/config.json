@@ -1,0 +1,67 @@
+{
+  "PRESET": "full",
+  "CONTEXT": 100,
+  "HORIZON": 100,
+  "MODEL_BACKEND": "cuda_all_models",
+  "DATASETS": [
+    "mg",
+    "electricity"
+  ],
+  "EPOCHS": 30,
+  "BATCH_SIZE": 64,
+  "RNN_HIDDEN": 64,
+  "TRAIN_STRIDE": 25,
+  "EVAL_STRIDE": 100,
+  "MAX_TRAIN_ORIGINS": 512,
+  "MAX_EVAL_ORIGINS": 48,
+  "VALIDATE_EVERY": 10,
+  "MG_N": 50000,
+  "MG_TRANSIENT": 2000,
+  "MG_DT": 0.1,
+  "MG_DELAY": 17.0,
+  "LR_CANDIDATES": [
+    0.0001,
+    0.0003,
+    0.001,
+    0.003,
+    0.01
+  ],
+  "TUNE_EPOCHS": 3,
+  "TUNE_TRAIN_ORIGINS": 128,
+  "TUNE_EVAL_ORIGINS": 12,
+  "ESN_FIT_STATES": 6000,
+  "ESN_TUNE_EVAL_ORIGINS": 12,
+  "ESN_WASHOUT": 100,
+  "ESN_DENSITY": 0.01,
+  "ESN_INPUT_SCALE": 0.5,
+  "ESN_CANDIDATES": [
+    {
+      "rho": 0.7,
+      "leak": 0.3,
+      "ridge": 0.0001
+    },
+    {
+      "rho": 0.9,
+      "leak": 0.5,
+      "ridge": 0.0001
+    },
+    {
+      "rho": 0.9,
+      "leak": 0.8,
+      "ridge": 0.001
+    },
+    {
+      "rho": 1.05,
+      "leak": 0.3,
+      "ridge": 0.001
+    },
+    {
+      "rho": 0.7,
+      "leak": 0.8,
+      "ridge": 0.01
+    }
+  ],
+  "MG_SHA256": "f909027843f4c6e996aa563e7bf6ab8114ad7d20bfbf9a82ba7021d68fc0c0da",
+  "ELECTRICITY_SHA256": "0ba4c7c1a531d6ca5f1cce7579791245b620362b60b5187365c36ca0307aea19",
+  "ELECTRICITY_MD5": "18096614662b02640d265ad2a6a416bd"
+}

@@ -1,0 +1,3 @@
+dataset,method,first_nrmse,repeat_nrmse,repeat_minus_first,predictions_max_abs_difference,exact_predictions
+mg,N-BEATS,0.03944246555565687,0.03944246555565687,0.0,0.0,True
+electricity,TimeMixer++,0.225190057695953,0.225190057695953,0.0,0.0,True

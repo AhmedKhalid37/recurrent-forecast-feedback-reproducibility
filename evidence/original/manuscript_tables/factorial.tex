@@ -1,0 +1,18 @@
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Effect & df & OLS $F$ & OLS $q$ & HC3 $F$ & HC3 $q$ \\
+\midrule
+\multicolumn{6}{@{}l}{\textit{Mackey--Glass}} \\
+Architecture & 2 & 5.655 & 0.0216 & 5.252 & 0.0317 \\
+Gradient span & 2 & 0.379 & 0.783 & 0.341 & 0.813 \\
+Clipping & 1 & 4.059 & 0.181 & 3.187 & 0.303 \\
+Training feedback & 2 & 19.514 & \(2.66\times10^{-7}\) & 15.830 & \(6.26\times10^{-6}\) \\
+Architecture $\times$ feedback & 4 & 6.767 & \(3.06\times10^{-4}\) & 4.049 & 0.0279 \\
+\multicolumn{6}{@{}l}{\textit{Electricity}} \\
+Architecture & 2 & 622.368 & \(3.00\times10^{-88}\) & 876.204 & \(5.17\times10^{-102}\) \\
+Gradient span & 2 & 3.596 & 0.0777 & 3.582 & 0.0783 \\
+Clipping & 1 & 0.112 & 0.788 & 0.088 & 0.819 \\
+Training feedback & 2 & 52.701 & \(1.41\times10^{-18}\) & 42.522 & \(1.58\times10^{-15}\) \\
+Architecture $\times$ feedback & 4 & 30.343 & \(4.59\times10^{-19}\) & 27.609 & \(1.48\times10^{-17}\) \\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,39 @@
+{"variant": "generic", "size": "smaller", "overfit_initial_mse": 1.573327660560608, "overfit_final_mse": 5.6146454880945385e-06}
+{"variant": "generic", "size": "official", "overfit_initial_mse": 1.5343422889709473, "overfit_final_mse": 3.827849923254689e-06}
+{"variant": "interpretable", "size": "smaller", "overfit_initial_mse": 2.0035808086395264, "overfit_final_mse": 0.00010114921315107495}
+{"variant": "interpretable", "size": "official", "overfit_initial_mse": 1.7576618194580078, "overfit_final_mse": 5.1521146815503016e-05}
+{
+  "checks": [
+    "alignment",
+    "forecasts unchanged after future perturbation",
+    "100-step output",
+    "exact official forward equality",
+    "four-window overfit"
+  ],
+  "variants": [
+    {
+      "variant": "generic",
+      "size": "smaller",
+      "overfit_initial_mse": 1.573327660560608,
+      "overfit_final_mse": 5.6146454880945385e-06
+    },
+    {
+      "variant": "generic",
+      "size": "official",
+      "overfit_initial_mse": 1.5343422889709473,
+      "overfit_final_mse": 3.827849923254689e-06
+    },
+    {
+      "variant": "interpretable",
+      "size": "smaller",
+      "overfit_initial_mse": 2.0035808086395264,
+      "overfit_final_mse": 0.00010114921315107495
+    },
+    {
+      "variant": "interpretable",
+      "size": "official",
+      "overfit_initial_mse": 1.7576618194580078,
+      "overfit_final_mse": 5.1521146815503016e-05
+    }
+  ]
+}

@@ -1,0 +1,151 @@
+category,dataset,estimand,measure,three,five,changed
+all recurrent,mg,C(seed),BH_q,0.5196652779917663,0.5726731476562321,False
+all recurrent,mg,C(architecture),BH_q,0.3619752202242147,0.02158751118095217,True
+all recurrent,mg,C(tbptt),BH_q,0.6826926167351229,0.782659735350287,False
+all recurrent,mg,C(clip),BH_q,0.24548656303009805,0.1807486739327332,False
+all recurrent,mg,C(forcing),BH_q,0.019011028618374212,2.66165929466065e-07,False
+all recurrent,mg,C(architecture):C(tbptt),BH_q,0.6826926167351229,0.782659735350287,False
+all recurrent,mg,C(architecture):C(clip),BH_q,0.7538630246623256,0.7918725751977865,False
+all recurrent,mg,C(tbptt):C(clip),BH_q,0.5180235736049629,0.27174400415037053,False
+all recurrent,mg,C(architecture):C(forcing),BH_q,0.00033983085248924283,0.00030573387645968297,False
+all recurrent,mg,C(tbptt):C(forcing),BH_q,0.7117864927486044,0.5726731476562321,False
+all recurrent,mg,C(clip):C(forcing),BH_q,0.3619752202242147,0.18369971730091456,False
+all recurrent,mg,C(architecture):C(tbptt):C(clip),BH_q,0.7117864927486044,0.27174400415037053,False
+all recurrent,mg,C(architecture):C(tbptt):C(forcing),BH_q,0.7117864927486044,0.9792248039812157,False
+all recurrent,mg,C(architecture):C(clip):C(forcing),BH_q,0.796081316790168,0.21073678562038112,False
+all recurrent,mg,C(tbptt):C(clip):C(forcing),BH_q,0.5674950798765263,0.5726731476562321,False
+all recurrent,mg,C(architecture):C(tbptt):C(clip):C(forcing),BH_q,0.6826926167351229,0.35747755773423323,False
+all recurrent,electricity,C(seed),BH_q,0.12690008470750677,0.021437961229071163,True
+all recurrent,electricity,C(architecture),BH_q,1.0806559483915398e-49,3.001764997428234e-88,False
+all recurrent,electricity,C(tbptt),BH_q,0.4603808450173192,0.0776765818494159,False
+all recurrent,electricity,C(clip),BH_q,0.7191831941366383,0.7879742598258113,False
+all recurrent,electricity,C(forcing),BH_q,6.059760613623444e-11,1.4061550762608794e-18,False
+all recurrent,electricity,C(architecture):C(tbptt),BH_q,0.6933477888290023,0.18942661596306767,False
+all recurrent,electricity,C(architecture):C(clip),BH_q,0.8419724554871691,0.8948734812898044,False
+all recurrent,electricity,C(tbptt):C(clip),BH_q,0.8419724554871691,0.42959745530453475,False
+all recurrent,electricity,C(architecture):C(forcing),BH_q,6.059760613623444e-11,4.588151790173437e-19,False
+all recurrent,electricity,C(tbptt):C(forcing),BH_q,0.4603808450173192,0.42959745530453475,False
+all recurrent,electricity,C(clip):C(forcing),BH_q,0.4603808450173192,0.31515519821168936,False
+all recurrent,electricity,C(architecture):C(tbptt):C(clip),BH_q,0.9105013685551057,0.42959745530453475,False
+all recurrent,electricity,C(architecture):C(tbptt):C(forcing),BH_q,0.5377049330110145,0.048545123169948474,True
+all recurrent,electricity,C(architecture):C(clip):C(forcing),BH_q,0.4603808450173192,0.30459602804725605,False
+all recurrent,electricity,C(tbptt):C(clip):C(forcing),BH_q,0.6933477888290023,0.42959745530453475,False
+all recurrent,electricity,C(architecture):C(tbptt):C(clip):C(forcing),BH_q,0.6933477888290023,0.42959745530453475,False
+all recurrent,mg,C(seed),BH_q_HC3,0.9054866913577174,0.7644180997628187,False
+all recurrent,mg,C(architecture),BH_q_HC3,0.6031612254546825,0.0316857045067541,True
+all recurrent,mg,C(tbptt),BH_q_HC3,0.9054866913577174,0.8128296888774375,False
+all recurrent,mg,C(clip),BH_q_HC3,0.5622804294392106,0.3025429034473115,False
+all recurrent,mg,C(forcing),BH_q_HC3,0.042576795365058324,6.259488815320253e-06,False
+all recurrent,mg,C(architecture):C(tbptt),BH_q_HC3,0.9054866913577174,0.8128296888774375,False
+all recurrent,mg,C(architecture):C(clip),BH_q_HC3,0.9054866913577174,0.8353714532869504,False
+all recurrent,mg,C(tbptt):C(clip),BH_q_HC3,0.9054866913577174,0.5219890587656869,False
+all recurrent,mg,C(architecture):C(forcing),BH_q_HC3,0.042576795365058324,0.027858916281716654,False
+all recurrent,mg,C(tbptt):C(forcing),BH_q_HC3,0.9054866913577174,0.7667536584018056,False
+all recurrent,mg,C(clip):C(forcing),BH_q_HC3,0.9054866913577174,0.3793066817193082,False
+all recurrent,mg,C(architecture):C(tbptt):C(clip),BH_q_HC3,0.9054866913577174,0.5227081484315257,False
+all recurrent,mg,C(architecture):C(tbptt):C(forcing),BH_q_HC3,0.9054866913577174,0.9881874962350028,False
+all recurrent,mg,C(architecture):C(clip):C(forcing),BH_q_HC3,0.9054866913577174,0.48864446650992904,False
+all recurrent,mg,C(tbptt):C(clip):C(forcing),BH_q_HC3,0.9054866913577174,0.7995326371861627,False
+all recurrent,mg,C(architecture):C(tbptt):C(clip):C(forcing),BH_q_HC3,0.9054866913577174,0.5451042210699265,False
+all recurrent,electricity,C(seed),BH_q_HC3,0.3452657390000834,0.05475351587988676,False
+all recurrent,electricity,C(architecture),BH_q_HC3,3.3393303022653143e-53,5.166133305908963e-102,False
+all recurrent,electricity,C(tbptt),BH_q_HC3,0.6878113320052879,0.07832987648198844,False
+all recurrent,electricity,C(clip),BH_q_HC3,0.9376434396644391,0.8187360842142318,False
+all recurrent,electricity,C(forcing),BH_q_HC3,1.024060909581444e-06,1.5833710753501968e-15,False
+all recurrent,electricity,C(architecture):C(tbptt),BH_q_HC3,0.6878113320052879,0.05475351587988676,False
+all recurrent,electricity,C(architecture):C(clip),BH_q_HC3,0.9376434396644391,0.9366398660091177,False
+all recurrent,electricity,C(tbptt):C(clip),BH_q_HC3,0.9376434396644391,0.6392373250486709,False
+all recurrent,electricity,C(architecture):C(forcing),BH_q_HC3,1.119822211311253e-07,1.4839387922368504e-17,False
+all recurrent,electricity,C(tbptt):C(forcing),BH_q_HC3,0.9199938337344944,0.7211745325580453,False
+all recurrent,electricity,C(clip):C(forcing),BH_q_HC3,0.6878113320052879,0.3990339663148676,False
+all recurrent,electricity,C(architecture):C(tbptt):C(clip),BH_q_HC3,0.9559486114364566,0.7211745325580453,False
+all recurrent,electricity,C(architecture):C(tbptt):C(forcing),BH_q_HC3,0.9376434396644391,0.07832987648198844,False
+all recurrent,electricity,C(architecture):C(clip):C(forcing),BH_q_HC3,0.9199938337344944,0.549066626266401,False
+all recurrent,electricity,C(tbptt):C(clip):C(forcing),BH_q_HC3,0.9376434396644391,0.6392373250486709,False
+all recurrent,electricity,C(architecture):C(tbptt):C(clip):C(forcing),BH_q_HC3,0.9376434396644391,0.7211745325580453,False
+without LSTM,mg,C(architecture),BH_q,0.14428102579871457,0.003590114213859871,True
+without LSTM,mg,C(tbptt),BH_q,0.7065502039004784,0.7114523967098574,False
+without LSTM,mg,C(clip),BH_q,0.14799283350827522,0.12226996617074753,False
+without LSTM,mg,C(forcing),BH_q,7.950351205822901e-06,5.643054663881963e-12,False
+without LSTM,mg,C(architecture):C(tbptt),BH_q,0.7065502039004784,0.7114523967098574,False
+without LSTM,mg,C(architecture):C(clip),BH_q,0.7065502039004784,0.7203144040049974,False
+without LSTM,mg,C(tbptt):C(clip),BH_q,0.4705015520023401,0.3611757051558238,False
+without LSTM,mg,C(architecture):C(forcing),BH_q,0.7065502039004784,0.9627240198417136,False
+without LSTM,mg,C(tbptt):C(forcing),BH_q,0.6442878527687799,0.7203144040049974,False
+without LSTM,mg,C(clip):C(forcing),BH_q,0.6442878527687799,0.7203144040049974,False
+without LSTM,mg,C(architecture):C(tbptt):C(clip),BH_q,0.7065502039004784,0.3611757051558238,False
+without LSTM,mg,C(architecture):C(tbptt):C(forcing),BH_q,0.6442878527687799,0.8581108980942086,False
+without LSTM,mg,C(architecture):C(clip):C(forcing),BH_q,0.7065502039004784,0.42108939180419835,False
+without LSTM,mg,C(tbptt):C(clip):C(forcing),BH_q,0.6442878527687799,0.7135138284643775,False
+without LSTM,mg,C(architecture):C(tbptt):C(clip):C(forcing),BH_q,0.4705015520023401,0.12226996617074753,False
+without LSTM,electricity,C(architecture),BH_q,9.456392261503633e-08,3.7008846880503414e-12,False
+without LSTM,electricity,C(tbptt),BH_q,0.5011509393253324,0.08464532976327074,False
+without LSTM,electricity,C(clip),BH_q,0.7262849651885525,0.7372203799359583,False
+without LSTM,electricity,C(forcing),BH_q,2.1246779055098706e-09,9.474208561691041e-17,False
+without LSTM,electricity,C(architecture):C(tbptt),BH_q,0.7262849651885525,0.3772703811763938,False
+without LSTM,electricity,C(architecture):C(clip),BH_q,0.7262849651885525,0.7372203799359583,False
+without LSTM,electricity,C(tbptt):C(clip),BH_q,0.7893606424059387,0.42454014520834665,False
+without LSTM,electricity,C(architecture):C(forcing),BH_q,2.0504770622358378e-05,6.7523973706130075e-09,False
+without LSTM,electricity,C(tbptt):C(forcing),BH_q,0.5011509393253324,0.42454014520834665,False
+without LSTM,electricity,C(clip):C(forcing),BH_q,0.5011509393253324,0.3772703811763938,False
+without LSTM,electricity,C(architecture):C(tbptt):C(clip),BH_q,0.7893606424059387,0.42454014520834665,False
+without LSTM,electricity,C(architecture):C(tbptt):C(forcing),BH_q,0.6515007270818941,0.08322729881885228,False
+without LSTM,electricity,C(architecture):C(clip):C(forcing),BH_q,0.5011509393253324,0.3772703811763938,False
+without LSTM,electricity,C(tbptt):C(clip):C(forcing),BH_q,0.7262849651885525,0.42454014520834665,False
+without LSTM,electricity,C(architecture):C(tbptt):C(clip):C(forcing),BH_q,0.678330343065481,0.42454014520834665,False
+without LSTM,mg,C(architecture),BH_q_HC3,0.3905537135475432,0.014776361088866959,True
+without LSTM,mg,C(tbptt),BH_q_HC3,0.785489419900573,0.7119600140556933,False
+without LSTM,mg,C(clip),BH_q_HC3,0.3905537135475432,0.2879733828071993,False
+without LSTM,mg,C(forcing),BH_q_HC3,2.440985826176667e-05,6.516133115922227e-11,False
+without LSTM,mg,C(architecture):C(tbptt),BH_q_HC3,0.785489419900573,0.716361213296976,False
+without LSTM,mg,C(architecture):C(clip),BH_q_HC3,0.785489419900573,0.8206478008777494,False
+without LSTM,mg,C(tbptt):C(clip),BH_q_HC3,0.785489419900573,0.6122741632952502,False
+without LSTM,mg,C(architecture):C(forcing),BH_q_HC3,0.785489419900573,0.9687350211028367,False
+without LSTM,mg,C(tbptt):C(forcing),BH_q_HC3,0.785489419900573,0.8392038536626408,False
+without LSTM,mg,C(clip):C(forcing),BH_q_HC3,0.785489419900573,0.8273787759179075,False
+without LSTM,mg,C(architecture):C(tbptt):C(clip),BH_q_HC3,0.785489419900573,0.6940660439437986,False
+without LSTM,mg,C(architecture):C(tbptt):C(forcing),BH_q_HC3,0.785489419900573,0.9498927079559975,False
+without LSTM,mg,C(architecture):C(clip):C(forcing),BH_q_HC3,0.785489419900573,0.7019196696070624,False
+without LSTM,mg,C(tbptt):C(clip):C(forcing),BH_q_HC3,0.785489419900573,0.8206478008777494,False
+without LSTM,mg,C(architecture):C(tbptt):C(clip):C(forcing),BH_q_HC3,0.785489419900573,0.3282140372947549,False
+without LSTM,electricity,C(architecture),BH_q_HC3,1.4777073100031375e-05,6.193143822656142e-10,False
+without LSTM,electricity,C(tbptt),BH_q_HC3,0.8135798241973029,0.08788182304824176,False
+without LSTM,electricity,C(clip),BH_q_HC3,0.8135798241973029,0.7672845496722893,False
+without LSTM,electricity,C(forcing),BH_q_HC3,9.552865046080287e-06,3.365549072705298e-14,False
+without LSTM,electricity,C(architecture):C(tbptt),BH_q_HC3,0.8135798241973029,0.5393849273545132,False
+without LSTM,electricity,C(architecture):C(clip),BH_q_HC3,0.8135798241973029,0.7672845496722893,False
+without LSTM,electricity,C(tbptt):C(clip),BH_q_HC3,0.8135798241973029,0.5393849273545132,False
+without LSTM,electricity,C(architecture):C(forcing),BH_q_HC3,0.0005590640320996109,3.1788467739372254e-08,False
+without LSTM,electricity,C(tbptt):C(forcing),BH_q_HC3,0.8135798241973029,0.6526851039793286,False
+without LSTM,electricity,C(clip):C(forcing),BH_q_HC3,0.8135798241973029,0.4715474737911506,False
+without LSTM,electricity,C(architecture):C(tbptt):C(clip),BH_q_HC3,0.8135798241973029,0.5393849273545132,False
+without LSTM,electricity,C(architecture):C(tbptt):C(forcing),BH_q_HC3,0.8135798241973029,0.08788182304824176,False
+without LSTM,electricity,C(architecture):C(clip):C(forcing),BH_q_HC3,0.8135798241973029,0.4715474737911506,False
+without LSTM,electricity,C(tbptt):C(clip):C(forcing),BH_q_HC3,0.8135798241973029,0.5393849273545132,False
+without LSTM,electricity,C(architecture):C(tbptt):C(clip):C(forcing),BH_q_HC3,0.8135798241973029,0.5393849273545132,False
+matched contrasts,electricity,GRU 20 minus full,95% interval direction,inconclusive,inconclusive,False
+matched contrasts,electricity,GRU 50 minus full,95% interval direction,inconclusive,inconclusive,False
+matched contrasts,electricity,GRU clipping on minus off,95% interval direction,inconclusive,inconclusive,False
+matched contrasts,electricity,LSTM 20 minus full,95% interval direction,inconclusive,inconclusive,False
+matched contrasts,electricity,LSTM 50 minus full,95% interval direction,inconclusive,inconclusive,False
+matched contrasts,electricity,LSTM clipping on minus off,95% interval direction,inconclusive,inconclusive,False
+matched contrasts,electricity,RNN 20 minus full,95% interval direction,inconclusive,inconclusive,False
+matched contrasts,electricity,RNN 50 minus full,95% interval direction,inconclusive,inconclusive,False
+matched contrasts,electricity,RNN clipping on minus off,95% interval direction,inconclusive,inconclusive,False
+matched contrasts,mg,GRU 20 minus full,95% interval direction,inconclusive,inconclusive,False
+matched contrasts,mg,GRU 50 minus full,95% interval direction,inconclusive,inconclusive,False
+matched contrasts,mg,GRU clipping on minus off,95% interval direction,inconclusive,lower,True
+matched contrasts,mg,LSTM 20 minus full,95% interval direction,inconclusive,inconclusive,False
+matched contrasts,mg,LSTM 50 minus full,95% interval direction,inconclusive,inconclusive,False
+matched contrasts,mg,LSTM clipping on minus off,95% interval direction,inconclusive,inconclusive,False
+matched contrasts,mg,RNN 20 minus full,95% interval direction,inconclusive,inconclusive,False
+matched contrasts,mg,RNN 50 minus full,95% interval direction,inconclusive,inconclusive,False
+matched contrasts,mg,RNN clipping on minus off,95% interval direction,inconclusive,inconclusive,False
+feedback rankings,mg,always,mean test error order,LSTM < GRU < RNN,LSTM < GRU < RNN,False
+feedback rankings,mg,scheduled,mean test error order,GRU < LSTM < RNN,GRU < LSTM < RNN,False
+feedback rankings,mg,never,mean test error order,GRU < RNN < LSTM,GRU < RNN < LSTM,False
+feedback rankings,electricity,always,mean test error order,GRU < RNN < LSTM,GRU < RNN < LSTM,False
+feedback rankings,electricity,scheduled,mean test error order,GRU < RNN < LSTM,GRU < RNN < LSTM,False
+feedback rankings,electricity,never,mean test error order,GRU < RNN < LSTM,GRU < RNN < LSTM,False
+reservoir,mg,test NRMSE > 5,count / total,0/9,0/15,False
+reservoir,electricity,test NRMSE > 5,count / total,4/9,7/15,False

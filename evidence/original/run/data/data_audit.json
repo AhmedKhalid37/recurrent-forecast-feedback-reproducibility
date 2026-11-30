@@ -1,0 +1,138 @@
+{
+  "mg": {
+    "archive_sha256": "f909027843f4c6e996aa563e7bf6ab8114ad7d20bfbf9a82ba7021d68fc0c0da",
+    "regenerated_sha256": "f909027843f4c6e996aa563e7bf6ab8114ad7d20bfbf9a82ba7021d68fc0c0da",
+    "array_equal": true,
+    "different_elements": 0,
+    "max_abs_difference": 0.0,
+    "baseline_archive": {
+      "val": {
+        "rmse_rollout": 0.3432920692275996,
+        "rmse_rollout_norm": 1.5202001807892271,
+        "mae": 0.2796254340647018,
+        "signed_error": -0.08593792888722394,
+        "rmse_1": 0.03798412849075886,
+        "rmse_20": 0.42320763739492967,
+        "rmse_50": 0.16059023641547063,
+        "rmse_100": 0.17042601492232803
+      },
+      "test": {
+        "rmse_rollout": 0.3458345085659825,
+        "rmse_rollout_norm": 1.5314588642494995,
+        "mae": 0.2828940371379365,
+        "signed_error": -0.034554188914299275,
+        "rmse_1": 0.03935158055801893,
+        "rmse_20": 0.4446818148119331,
+        "rmse_50": 0.22255135455130443,
+        "rmse_100": 0.17966267339119826
+      }
+    },
+    "baseline_regenerated": {
+      "val": {
+        "rmse_rollout": 0.3432920692275996,
+        "rmse_rollout_norm": 1.5202001807892271,
+        "mae": 0.2796254340647018,
+        "signed_error": -0.08593792888722394,
+        "rmse_1": 0.03798412849075886,
+        "rmse_20": 0.42320763739492967,
+        "rmse_50": 0.16059023641547063,
+        "rmse_100": 0.17042601492232803
+      },
+      "test": {
+        "rmse_rollout": 0.3458345085659825,
+        "rmse_rollout_norm": 1.5314588642494995,
+        "mae": 0.2828940371379365,
+        "signed_error": -0.034554188914299275,
+        "rmse_1": 0.03935158055801893,
+        "rmse_20": 0.4446818148119331,
+        "rmse_50": 0.22255135455130443,
+        "rmse_100": 0.17966267339119826
+      }
+    }
+  },
+  "electricity": {
+    "n_clients": 321,
+    "hours": 26304,
+    "start_timestamp": "2012-01-01 00:00:01",
+    "client_coverage_min": 321,
+    "client_coverage_max": 321,
+    "client_coverage_changes": 0,
+    "missing_policy": "Within client forward-fill, leading missing->0; not backfill",
+    "source_md5": "18096614662b02640d265ad2a6a416bd",
+    "aggregate_sha256": "0ba4c7c1a531d6ca5f1cce7579791245b620362b60b5187365c36ca0307aea19",
+    "explicit_zeros": 91817,
+    "missing": 0
+  },
+  "splits": {
+    "mg": {
+      "train": {
+        "a": 0,
+        "b": 35000,
+        "n": 35000,
+        "mean": 0.9296703384833677,
+        "sd": 0.22582030548725238,
+        "minimum": 0.4120829999446869,
+        "maximum": 1.3224555253982544,
+        "origins": 512,
+        "eligible_origins": 1393
+      },
+      "val": {
+        "a": 35000,
+        "b": 42500,
+        "n": 7500,
+        "mean": 0.9294278274496396,
+        "sd": 0.22546023444893787,
+        "minimum": 0.4130000174045563,
+        "maximum": 1.321187973022461,
+        "origins": 48,
+        "eligible_origins": 74
+      },
+      "test": {
+        "a": 42500,
+        "b": 50000,
+        "n": 7500,
+        "mean": 0.9299642133116722,
+        "sd": 0.22680774738357695,
+        "minimum": 0.4123954772949219,
+        "maximum": 1.3216737508773804,
+        "origins": 48,
+        "eligible_origins": 74
+      }
+    },
+    "electricity": {
+      "train": {
+        "a": 0,
+        "b": 18412,
+        "n": 18412,
+        "mean": 819406.8813273952,
+        "sd": 320195.9078595257,
+        "minimum": 17382.0,
+        "maximum": 1790589.0,
+        "origins": 512,
+        "eligible_origins": 729
+      },
+      "val": {
+        "a": 18412,
+        "b": 22358,
+        "n": 3946,
+        "mean": 765658.2838317284,
+        "sd": 285512.7797582214,
+        "minimum": 1877.0,
+        "maximum": 1532916.0,
+        "origins": 38,
+        "eligible_origins": 38
+      },
+      "test": {
+        "a": 22358,
+        "b": 26304,
+        "n": 3946,
+        "mean": 843460.0745058287,
+        "sd": 336519.6999229573,
+        "minimum": 303485.0,
+        "maximum": 1602102.0,
+        "origins": 38,
+        "eligible_origins": 38
+      }
+    }
+  }
+}
